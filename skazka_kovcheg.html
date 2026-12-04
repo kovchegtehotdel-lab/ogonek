@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сценарий: «Голубой огонёк в стране сказок» — ДПЦ «Ковчег»</title>
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключаем шрифты Google Fonts: Cormorant Garamond для сказочных заголовков и Nunito для легкого чтения -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#fdfbf7',
+                        cream: '#f7f2e7',
+                        midnight: '#1a253a',
+                        indigoNight: '#243452',
+                        warmGold: '#c59b27',
+                        softGold: '#f5ebd1',
+                        amberWood: '#8b5a2b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые стили и паттерн бумаги */
+        body {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#e6dcc8 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            color: #2b2623;
+        }
+
+        /* Мягкое мерцание звезд в шапке */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .star-twinkle-1 { animation: twinkle 3.5s infinite ease-in-out; }
+        .star-twinkle-2 { animation: twinkle 4.8s infinite ease-in-out 1s; }
+        .star-twinkle-3 { animation: twinkle 4s infinite ease-in-out 2s; }
+
+        /* Стили для режима "Только музыкальные номера" */
+        body.music-only .scene-card:not(.has-music) {
+            opacity: 0.35;
+            transform: scale(0.99);
+        }
+        body.music-only .scene-card.has-music {
+            border-color: #c59b27;
+            box-shadow: 0 10px 25px -5px rgba(197, 155, 39, 0.2);
+        }
+
+        /* Скрытие технических ремарок по кнопке */
+        body.hide-tech .tech-remark {
+            display: none;
+        }
+
+        /* Стили для аккуратной печати и сохранения в PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .scene-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #d1d5db !important;
+                margin-bottom: 1rem !important;
+            }
+            header.hero-banner {
+                background: #1a253a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-softGold selection:text-midnight">
+
+    <!-- Верхняя панель инструментов (не печатается) -->
+    <nav class="no-print sticky top-0 z-40 bg-midnight/95 backdrop-blur-md text-parchment border-b border-warmGold/30 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="text-warmGold text-lg">✦</span>
+                <span class="font-serif font-bold text-base sm:text-lg tracking-wide text-softGold">ДПЦ «Ковчег» • Сценарий</span>
+            </div>
+            
+            <div class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
+                <!-- Кнопка подсветки песен -->
+                <button id="toggleMusicBtn" onclick="toggleMusicHighlight()" class="px-2.5 py-1.5 rounded-lg bg-indigoNight hover:bg-warmGold/20 border border-warmGold/40 text-softGold transition flex items-center gap-1.5 cursor-pointer" title="Выделить сцены с песнями и танцами">
+                    <span>🎵</span>
+                    <span class="hidden sm:inline">Муз. номера</span>
+                </button>
+                
+                <!-- Кнопка скрытия тех. ремарок -->
+                <button id="toggleTechBtn" onclick="toggleTechRemarks()" class="px-2.5 py-1.5 rounded-lg bg-indigoNight hover:bg-warmGold/20 border border-warmGold/40 text-softGold transition flex items-center gap-1.5 cursor-pointer" title="Скрыть или показать подсказки для сцены">
+                    <span>🎭</span>
+                    <span class="hidden sm:inline">Тех. ремарки</span>
+                </button>
+
+                <!-- Кнопка печати / PDF -->
+                <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-warmGold hover:bg-amber-500 text-midnight font-bold transition flex items-center gap-1.5 shadow cursor-pointer">
+                    <span>🖨️</span>
+                    <span>Печать / PDF</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главная сказочная шапка с авторской SVG-иллюстрацией -->
+    <header class="hero-banner relative overflow-hidden bg-gradient-to-b from-midnight via-indigoNight to-midnight text-parchment border-b-4 border-warmGold shadow-xl">
+        <div class="max-w-4xl mx-auto px-4 pt-8 pb-10 sm:pt-12 sm:pb-14 relative z-10 text-center">
+            
+            <!-- Надзаголовок -->
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 border border-warmGold/40 text-softGold text-xs sm:text-sm tracking-wider uppercase mb-4">
+                <span>Свято-Елисаветинский монастырь</span>
+                <span>•</span>
+                <span>Центр «Ковчег»</span>
+            </div>
+
+            <!-- Заголовок сценария -->
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-3 drop-shadow">
+                «Голубой огонёк<br>
+                <span class="text-warmGold italic">в стране сказок»</span>
+            </h1>
+            <p class="text-softGold/90 text-sm sm:text-lg max-w-xl mx-auto font-light">
+                Сценарная основа новогоднего музыкального вечера
+            </p>
+
+            <!-- Авторская SVG-иллюстрация: Звездное небо, Зонтик Оле Лукойе, Оловянный солдатик и Балерина -->
+            <div class="mt-6 mb-2 max-w-2xl mx-auto">
+                <svg viewBox="0 0 600 185" class="w-full h-auto drop-shadow-lg" role="img" aria-label="Иллюстрация: Оле Лукойе с зонтиком, оловянный солдатик и бумажная балерина под звездным небом">
+                    <defs>
+                        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/>
+                            <stop offset="60%" stop-color="#c59b27" stop-opacity="0.12"/>
+                            <stop offset="100%" stop-color="#1a253a" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fde68a"/>
+                            <stop offset="50%" stop-color="#c59b27"/>
+                            <stop offset="100%" stop-color="#92400e"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Мягкое сияние луны/лампы теневого театра в центре -->
+                    <circle cx="300" cy="95" r="85" fill="url(#moonGlow)"/>
+                    <circle cx="300" cy="95" r="54" fill="none" stroke="#c59b27" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
+
+                    <!-- Мерцающие звезды -->
+                    <g fill="#fde68a">
+                        <path class="star-twinkle-1" d="M95,35 L98,43 L106,46 L98,49 L95,57 L92,49 L84,46 L92,43 Z"/>
+                        <path class="star-twinkle-2" d="M505,30 L508,38 L516,41 L508,44 L505,52 L502,44 L494,41 L502,38 Z"/>
+                        <path class="star-twinkle-3" d="M185,22 L187,27 L192,29 L187,31 L185,36 L183,31 L178,29 L183,27 Z"/>
+                        <path class="star-twinkle-1" d="M415,24 L417,29 L422,31 L417,33 L415,38 L413,33 L408,31 L413,29 Z"/>
+                        <circle cx="140" cy="70" r="1.8" opacity="0.7"/>
+                        <circle cx="460" cy="68" r="1.8" opacity="0.7"/>
+                        <circle cx="235" cy="48" r="1.5" opacity="0.6"/>
+                        <circle cx="365" cy="45" r="1.5" opacity="0.6"/>
+                    </g>
+
+                    <!-- Слева: Волшебный зонтик Оле Лукойе -->
+                    <g transform="translate(125, 85)" stroke="url(#goldGrad)" fill="none" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M-32,12 C-28,-12 28,-12 32,12 C21,7 11,7 0,12 C-11,7 -21,7 -32,12 Z" fill="#c59b27" fill-opacity="0.18"/>
+                        <path d="M0,-6 L0,45 C0,51 -8,51 -8,45"/>
+                        <line x1="0" y1="-6" x2="0" y2="-10"/>
+                        <!-- Звездочки под зонтиком -->
+                        <circle cx="-14" cy="22" r="1.3" fill="#fde68a" stroke="none"/>
+                        <circle cx="14" cy="25" r="1.3" fill="#fde68a" stroke="none"/>
+                    </g>
+
+                    <!-- Центр-лево: Силуэт Оловянного солдатика -->
+                    <g transform="translate(262, 66)" fill="url(#goldGrad)">
+                        <!-- Кивер (шапка) -->
+                        <polygon points="-7,14 7,14 9,2 -9,2"/>
+                        <circle cx="0" cy="0" r="2.2"/>
+                        <!-- Голова -->
+                        <circle cx="0" cy="20" r="5.5"/>
+                        <!-- Мундир -->
+                        <path d="M-8,27 L8,27 L10,54 L-10,54 Z"/>
+                        <!-- Рука с ружьем -->
+                        <line x1="-8" y1="29" x2="-13" y2="48" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="8" y1="29" x2="11" y2="50" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="12" y1="12" x2="12" y2="56" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/>
+                        <!-- Одна стойкая нога и подставка -->
+                        <rect x="-3" y="54" width="6" height="32" rx="2"/>
+                        <ellipse cx="0" cy="87" rx="14" ry="3"/>
+                    </g>
+
+                    <!-- Центр-право: Силуэт Балерины на одной ноге -->
+                    <g transform="translate(338, 68)" fill="url(#goldGrad)">
+                        <!-- Голова и пучок -->
+                        <circle cx="0" cy="18" r="5"/>
+                        <circle cx="4" cy="14" r="2.5"/>
+                        <!-- Изящные руки вверх -->
+                        <path d="M-4,26 Q-16,12 -6,4" fill="none" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M4,26 Q16,12 6,4" fill="none" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Корсет -->
+                        <polygon points="-5,25 5,25 3,42 -3,42"/>
+                        <!-- Пышная пачка -->
+                        <path d="M-22,44 Q0,37 22,44 Q12,51 -12,51 Z" fill="#fde68a" fill-opacity="0.85"/>
+                        <!-- Опорная нога на пуанте -->
+                        <path d="M-2,49 L-1,84 L1,84 L2,49 Z"/>
+                        <!-- Вторая нога в арабеске -->
+                        <path d="M2,48 L22,40 L23,42 L3,51 Z"/>
+                        <ellipse cx="0" cy="85" rx="13" ry="2.8"/>
+                    </g>
+
+                    <!-- Справа: Старинные часы (полночь) -->
+                    <g transform="translate(475, 108)" stroke="url(#goldGrad)" fill="none">
+                        <circle cx="0" cy="0" r="22" stroke-width="2" fill="#c59b27" fill-opacity="0.12"/>
+                        <circle cx="0" cy="0" r="18" stroke-width="0.8" stroke-dasharray="2 2"/>
+                        <!-- Стрелки почти на 12 -->
+                        <line x1="0" y1="0" x2="0" y2="-13" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="0" y1="0" x2="-5" y2="-10" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="0" cy="0" r="2" fill="#fde68a"/>
+                    </g>
+
+                    <!-- Декоративная линия сцены -->
+                    <path d="M40,162 Q300,148 560,162" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.7"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контейнер -->
+    <main class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+
+        <!-- Карточка паспорта постановки -->
+        <section class="bg-white/90 backdrop-blur-sm rounded-2xl border border-warmGold/30 shadow-md p-6 sm:p-8 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-5 mb-5 border-b border-cream">
+                <div class="flex items-start gap-3">
+                    <span class="text-xl mt-0.5">🏛️</span>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-amberWood font-bold block">Место проведения</span>
+                        <p class="text-midnight font-semibold">Кафе при духовно-просветительском центре «Ковчег» Свято-Елисаветинского монастыря</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-xl mt-0.5">🎨</span>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-amberWood font-bold block">Режиссёр-постановщик</span>
+                        <p class="text-midnight font-semibold">Матушка Марфа</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-softGold/40 rounded-xl p-4 sm:p-5 border-l-4 border-warmGold">
+                <div class="flex items-center gap-2 text-amberWood font-bold text-sm uppercase tracking-wider mb-1.5">
+                    <span>✨</span>
+                    <span>Сверхзадача и настроение вечера</span>
+                </div>
+                <p class="text-midnight/90 leading-relaxed text-base sm:text-lg italic font-serif">
+                    «Подарить гостям тихое праздничное утешение, свет и чувство предвкушения радости — то самое чистое ощущение из детства, когда мир полон любви и Божьего тепла».
+                </p>
+            </div>
+        </section>
+
+        <!-- Навигация по частям сценария (не печатается) -->
+        <section class="no-print bg-cream/80 rounded-2xl border border-warmGold/25 p-4 sm:p-5 mb-10">
+            <h2 class="font-serif text-xl font-bold text-midnight mb-3 flex items-center gap-2">
+                <span>📖</span>
+                <span>Быстрый переход по главам сценария</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-sm">
+                <a href="#act-1" class="px-3 py-2 rounded-xl bg-white hover:bg-softGold/60 border border-warmGold/20 text-midnight font-semibold transition flex items-center justify-between">
+                    <span>I. Пролог. Предчувствие сказки</span>
+                    <span class="text-xs text-amberWood">Сц. 1–2</span>
+                </a>
+                <a href="#act-2" class="px-3 py-2 rounded-xl bg-white hover:bg-softGold/60 border border-warmGold/20 text-midnight font-semibold transition flex items-center justify-between">
+                    <span>II. Дорога в сказочную страну</span>
+                    <span class="text-xs text-amberWood">Сц. 3–6</span>
+                </a>
+                <a href="#act-3" class="px-3 py-2 rounded-xl bg-white hover:bg-softGold/60 border border-warmGold/20 text-midnight font-semibold transition flex items-center justify-between">
+                    <span>III. Подарок и марш солдатиков</span>
+                    <span class="text-xs text-amberWood">Сц. 7–9</span>
+                </a>
+                <a href="#act-4" class="px-3 py-2 rounded-xl bg-white hover:bg-softGold/60 border border-warmGold/20 text-midnight font-semibold transition flex items-center justify-between">
+                    <span>IV. Театр теней и ария</span>
+                    <span class="text-xs text-amberWood">Сц. 10–14</span>
+                </a>
+                <a href="#act-5" class="px-3 py-2 rounded-xl bg-white hover:bg-softGold/60 border border-warmGold/20 text-midnight font-semibold transition flex items-center justify-between">
+                    <span>V. Ночной бал игрушек</span>
+                    <span class="text-xs text-amberWood">Сц. 15–19</span>
+                </a>
+                <a href="#act-6" class="px-3 py-2 rounded-xl bg-white hover:bg-softGold/60 border border-warmGold/20 text-midnight font-semibold transition flex items-center justify-between">
+                    <span>VI. Развязка и финал</span>
+                    <span class="text-xs text-amberWood">Сц. 20–23</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== АКТ 1 ==================== -->
+        <div id="act-1" class="scroll-mt-20 mb-12">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-warmGold/60"></div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight text-center px-2">
+                    Пролог. Предчувствие сказки
+                </h2>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-warmGold/60"></div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Сцена 1 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">1</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Настройка зала</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎶 Фоновая музыка
+                        </span>
+                    </div>
+                    <p class="text-gray-700 italic leading-relaxed">
+                        Звучит негромкая, тёплая фоновая музыка — мелодии, создающие предпраздничное настроение. В зале собираются гости, свет мягкий. Занавес закрыт (в перспективе — полотно, способное работать как обычный занавес и как экран теневого театра).
+                    </p>
+                </article>
+
+                <!-- Сцена 2 -->
+                <article class="scene-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">2</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Слово батюшки</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream text-midnight/80 text-xs font-bold">
+                            🕯️ Приветствие
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic mb-3">
+                        Фоновая музыка плавно стихает. Занавес остаётся закрытым.
+                    </p>
+                    <div class="pl-4 border-l-2 border-warmGold space-y-1">
+                        <p class="font-bold text-midnight">Батюшка <span class="font-normal italic text-gray-500 text-sm">(обращается к залу с приветственным и напутственным словом о радости, свете и мире в душе):</span></p>
+                        <p class="text-gray-800 leading-relaxed">«Дорогие братья и сестры, гости нашего „Ковчега“! Пусть этот вечер станет для каждого из нас маленьким светлым причалом...»</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== АКТ 2 ==================== -->
+        <div id="act-2" class="scroll-mt-20 mb-12">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-warmGold/60"></div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight text-center px-2">
+                    Завязка. Дорога в сказочную страну
+                </h2>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-warmGold/60"></div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Сцена 3 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">3</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">«Песня о сказке»</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎵 Песня + Танец
+                        </span>
+                    </div>
+                    <p class="text-gray-700 italic mb-2">Открывается занавес.</p>
+                    <p class="text-gray-800 leading-relaxed">
+                        На сцене <strong>Милена</strong> и <strong>Максим</strong> исполняют <strong>«Песню о сказке»</strong> (муз. и сл. Никитиных). Вокруг них — юные танцоры из коллектива хореографа <strong>Ирины Берко</strong>, поддерживающие номер лёгким пластичным танцем.
+                    </p>
+                </article>
+
+                <!-- Сцена 4 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">4</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Оле Лукойе и Баяночка</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            ☂️ Сценка + Дуэт
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic mb-3">
+                        После песни появляется <strong>Оле Лукойе</strong>. Он не смотрит в зал, ворчит себе под нос, поправляет одежду, надевает шапку.
+                    </p>
+                    <div class="pl-4 border-l-2 border-warmGold space-y-3 mb-4">
+                        <div>
+                            <p class="font-bold text-midnight">Оле Лукойе <span class="font-normal italic text-gray-500 text-sm">(бурчит):</span></p>
+                            <p class="text-gray-800">«Ну хоть бы один выходной! Когда уже эта пенсия?! Опять идти к непослушным детям, уговаривать, засыпать... <span class="italic text-gray-500">(Ощупывает себя, ищет что-то.)</span> Стоп. А где мой зонтик?! Мой любимый зонтик! <span class="italic text-gray-500">(Зовёт.)</span> Баяночка! Баяночка, ты мой зонтик не видела?»</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 italic mb-3">
+                        Выходит радостная <strong>Баяночка</strong> (<strong>сестра Людмила</strong>) с зонтиком в руках. Она сразу замечает зрителей в зале и радостно показывает на них Оле Лукойе. Тот мгновенно меняется: расправляет плечи, делает «парадный» сценический вид, улыбается.
+                    </p>
+                    <div class="bg-softGold/50 rounded-xl px-4 py-2.5 text-amberWood font-semibold text-sm mb-4">
+                        🎵 Оле Лукойе и Баяночка вместе поют песню про Оле Лукойе.
+                    </div>
+
+                    <p class="text-gray-600 italic text-sm mb-2">После песни:</p>
+                    <div class="pl-4 border-l-2 border-warmGold space-y-2.5">
+                        <div>
+                            <p class="font-bold text-midnight">Баяночка <span class="font-normal italic text-gray-500 text-sm">(обращаясь к залу):</span></p>
+                            <p class="text-gray-800">«Дорогие друзья! Сегодня мы с вами совершим необыкновенное путешествие в сказочную страну!»</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-midnight">Оле Лукойе <span class="font-normal italic text-gray-500 text-sm">(прищуриваясь, с лёгким сомнением):</span></p>
+                            <p class="text-gray-800">«Хм... А всем ли присутствующим туда можно? Вдруг среди них есть кто-то непослушный?»</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-midnight">Баяночка <span class="font-normal italic text-gray-500 text-sm">(уверенно и тепло):</span></p>
+                            <p class="text-gray-800">«Что ты, Оле Лукойе! Здесь все хорошие, добрые и послушные. Каждый из них достоин оказаться в сказочной стране!»</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Сцена 5 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">5</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">«Сказки гуляют по свету»</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎵 Ансамбль
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed mb-2">
+                        На сцену выходят <strong>«Весёлые ребята»</strong> и исполняют песню <strong>«Сказки гуляют по свету»</strong> (из репертуара Валентины Толкуновой).
+                    </p>
+                    <p class="text-gray-600 italic text-sm">По окончании песни занавес закрывается.</p>
+                </article>
+
+                <!-- Сцена 6 -->
+                <article class="scene-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">6</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Правила сказочного путешествия</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream text-midnight/80 text-xs font-bold">
+                            ✨ Интерактив с залом
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic mb-2">Перед закрытым занавесом выходит <strong>Баяночка</strong>.</p>
+                    <div class="pl-4 border-l-2 border-warmGold">
+                        <p class="font-bold text-midnight">Баяночка <span class="font-normal italic text-gray-500 text-sm">(с улыбкой, вовлекая зал):</span></p>
+                        <p class="text-gray-800">«Вот мы и прибыли в страну сказок! Усаживайтесь поудобнее. Помните: сегодня каждый из вас — не просто зритель, а настоящий участник всего, что будет происходить. В какие-то моменты нам очень понадобятся ваша помощь и поддержка!»</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== АКТ 3 ==================== -->
+        <div id="act-3" class="scroll-mt-20 mb-12">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-warmGold/60"></div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight text-center px-2">
+                    Развитие действия. Подарок под ёлочкой и марш солдатиков
+                </h2>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-warmGold/60"></div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Сцена 7 -->
+                <article class="scene-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">7</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Ёлочка, камин и подарок Яши</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream text-midnight/80 text-xs font-bold">
+                            🎄 Игровая сцена
+                        </span>
+                    </div>
+                    <p class="text-gray-700 italic mb-3">
+                        Открывается занавес. На сцене: нарядная ёлка, небольшой столик с игрушками. На видном месте, на фоне нарисованного на картоне дворца, — бумажная балерина. В уголке — камин из цветной прозрачной бумаги с мягко мерцающими внутри светодиодами.
+                    </p>
+                    <p class="text-gray-800 leading-relaxed mb-2">
+                        Выбегает <strong>Яша</strong>, заглядывает под ёлочку, достаёт большую красивую коробку и очень радуется. Подходят <strong>Аня</strong> и <strong>няня</strong> (<strong>послушница Иоанна</strong>). Яша с гордостью показывает подарок: на коробке изображены солдатики. Он вынимает одного солдатика и счастливо рассматривает его.
+                    </p>
+                    <p class="text-gray-600 italic text-sm">Яша уходит со сцены вместе с Аней, няней и коробкой.</p>
+                </article>
+
+                <!-- Сцена 8 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">8</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Марш солдатиков</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🥁 Марш + Песня + Танец
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        Слышится чёткий звук марша. Со стороны дверей идут <strong>дети-солдатики</strong> (из театра <strong>сестры Лилии</strong>): маршируют, поют, пританцовывают.
+                    </p>
+                </article>
+
+                <!-- Сцена 9 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">9</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Встреча с Оле Лукойе</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            💃 Танец солдатиков
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic mb-2">Когда солдатики приближаются к сцене, на ней появляется <strong>Оле Лукойе</strong>.</p>
+                    <div class="pl-4 border-l-2 border-warmGold mb-3">
+                        <p class="font-bold text-midnight">Оле Лукойе <span class="font-normal italic text-gray-500 text-sm">(строго, но с хитринкой):</span></p>
+                        <p class="text-gray-800">«Это кто вам разрешил выскочить из сказки?! А ну марш обратно! А то всех закрою в коробке!» <span class="italic text-gray-500">(Машет рукой и уходит.)</span></p>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        Солдатики взбираются на сцену, исполняют небольшой задорный танец, затем разбегаются. <span class="italic text-gray-600">Занавес закрывается.</span>
+                    </p>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== АКТ 4 ==================== -->
+        <div id="act-4" class="scroll-mt-20 mb-12">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-warmGold/60"></div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight text-center px-2">
+                    Кульминация первой части. Театр теней и ария солдатика
+                </h2>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-warmGold/60"></div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Сцена 10 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">10</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Песня о солдатах и смена декораций</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎵 Соло перед занавесом
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed mb-3">
+                        Перед закрытым занавесом выходит <strong>сестра Татьяна Ершова</strong> и поёт песню про солдат.
+                    </p>
+                    <div class="tech-remark bg-cream/90 border border-dashed border-amberWood/40 rounded-xl p-3.5 text-sm text-amberWood">
+                        <strong>⚙️ Техническая ремарка:</strong> за экраном помощники аккуратно уносят столик и лишний реквизит, устанавливают лампу и силуэты для теневого театра.
+                    </div>
+                </article>
+
+                <!-- Сцена 11 -->
+                <article class="scene-card bg-midnight text-parchment rounded-2xl p-5 sm:p-6 shadow-md border border-warmGold/50 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-warmGold text-midnight font-serif font-bold text-base">11</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-softGold">Теневой театр: один на одной ноге</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-warmGold text-xs font-bold border border-warmGold/30">
+                            🕯️ Театр теней
+                        </span>
+                    </div>
+                    <p class="text-softGold/90 italic mb-3">
+                        Сестра Татьяна уходит. Занавес работает как экран теневого театра.
+                    </p>
+                    <p class="text-parchment/95 leading-relaxed mb-3">
+                        На экране появляется силуэт одноногого солдатика. Выходит <strong>Баяночка</strong> и под красивую мелодию рассказывает о солдатиках — что все они дети одной оловянной ложки, и один из них появился на свет без ноги. Пока звучит рассказ, на экране перед силуэтом солдатика возникает силуэт прекрасной балерины, стоящей на одной ноге.
+                    </p>
+                    <div class="pl-4 border-l-2 border-warmGold mb-3 bg-white/5 py-2 pr-3 rounded-r-lg">
+                        <p class="font-bold text-warmGold">Солдатик <span class="font-normal italic text-softGold/75 text-sm">(вслух, задумчиво и нежно):</span></p>
+                        <p class="text-white text-lg font-serif italic">«Наверное, она такая же, как я...»</p>
+                    </div>
+                    <div class="tech-remark text-xs sm:text-sm text-softGold/80 italic">
+                        ⚙️ Силуэты плавно исчезают. Некоторое время продолжает звучать музыка — за это время помощники быстро и бесшумно убирают лампу и силуэты.
+                    </div>
+                </article>
+
+                <!-- Сцена 12 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">12</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Танец балерины</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🩰 Сольный танец
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        Занавес открывается. Слева стоит <strong>балерина Милена</strong>, в противоположной стороне (справа, ближе к краю сцены) — <strong>солдатик Слава</strong>. Милена начинает свой танец.
+                    </p>
+                </article>
+
+                <!-- Сцена 13 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">13</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Ария оловянного солдатика</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎵 Ария
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        Слава стоит неподвижно и с восторгом наблюдает за танцем. Когда Милена заканчивает танец, Слава поёт свою <strong>Арию оловянного солдатика</strong>.
+                    </p>
+                </article>
+
+                <!-- Сцена 14 -->
+                <article class="scene-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">14</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Появление тролля</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream text-midnight/80 text-xs font-bold">
+                            👺 Конфликт и погоня
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic mb-3">К концу песни на сцену выскакивает <strong>тролль</strong>, за ним бежит <strong>Оле Лукойе</strong>.</p>
+                    <div class="pl-4 border-l-2 border-warmGold space-y-2.5 mb-2">
+                        <div>
+                            <p class="font-bold text-midnight">Оле Лукойе:</p>
+                            <p class="text-gray-800">«А ну назад, лезь в свой сундук!»</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-midnight">Тролль <span class="font-normal italic text-gray-500 text-sm">(останавливается, косится на солдатика):</span></p>
+                            <p class="text-gray-800">«Чего это оловянный уставился на балерину?! Ещё посмотрим, кто тут главный!» <span class="italic text-gray-500">(Грозит ему.)</span></p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-midnight">Оле Лукойе <span class="font-normal italic text-gray-500 text-sm">(догоняет тролля, строго):</span></p>
+                            <p class="text-gray-800">«Не имеешь права появляться до двенадцати! Марш обратно!»</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic text-sm">Тролль нехотя удаляется.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== АКТ 5 ==================== -->
+        <div id="act-5" class="scroll-mt-20 mb-12">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-warmGold/60"></div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight text-center px-2">
+                    Ночной бал игрушек
+                </h2>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-warmGold/60"></div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Сцена 15 -->
+                <article class="scene-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">15</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Бой часов и сумерки</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream text-midnight/80 text-xs font-bold">
+                            🕰️ Световая перемена
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        Свет на сцене постепенно приглушается до почти полной темноты — лишь небольшой луч падает в центр стены на часы. Слышится бой часов. В темноте балерина и солдатик тихо уходят со сцены — не вместе, а в разные стороны.
+                    </p>
+                </article>
+
+                <!-- Сцена 16 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">16</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">«Песня часов»</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎵 Соло в луче света
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed mb-3">
+                        На сцене по-прежнему темно. В центре появляется <strong>Николай</strong>; точечный свет направлен на него и на часы. Он поёт <strong>«Песню часов»</strong>.
+                    </p>
+                    <div class="tech-remark bg-cream/90 border border-dashed border-amberWood/40 rounded-xl p-3.5 text-sm text-amberWood">
+                        <strong>⚙️ Техническая ремарка:</strong> пока звучит песня, в темноте справа и слева с боков тихо выходят артисты в костюмах разных игрушек.
+                    </div>
+                </article>
+
+                <!-- Сцена 17 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">17</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Пробуждение игрушек и мандолина</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎻 Мандолина + Общий танец
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        После песни свет становится ярче — сказка оживает. Возле сцены на стульчике сидит <strong>Ариша</strong> и начинает играть мелодию на мандолине. На сцене все игрушки начинают танцевать, и <strong>Николай</strong> танцует вместе с ними.
+                    </p>
+                </article>
+
+                <!-- Сцена 18 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">18</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">«Песня неваляшек»</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🪗 Гармонь + Песня
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        Мелодия смолкает. Все танцующие выстраиваются вдоль дальнего края сцены. Вперёд выходят <strong>Максим</strong> с гармонью и <strong>Марьяша</strong> и <strong>Арьяша Ершовы</strong> — они поют <strong>песню неваляшек</strong>. Остальные игрушки сзади поддерживают их аплодисментами (и зал наверняка подхватывает).
+                    </p>
+                </article>
+
+                <!-- Сцена 19 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">19</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">«Бригантина»</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🏴‍☠️ Соло пирата
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed mb-2">
+                        Арьяша и Марьяша отходят назад к остальным. От группы отделяется <strong>Арсений</strong> в костюме пирата и выходит вперёд. Слышится шум моря и крики чаек. Игрушки сзади «пугаются» и уходят со сцены. Пират поёт песню <strong>«Бригантина»</strong>.
+                    </p>
+                    <p class="text-gray-600 italic text-sm">Занавес закрывается.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== АКТ 6 ==================== -->
+        <div id="act-6" class="scroll-mt-20 mb-12">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-warmGold/60"></div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-midnight text-center px-2">
+                    Развязка и финал <span class="text-lg font-normal italic text-amberWood">(черновой набросок)</span>
+                </h2>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-warmGold/60"></div>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Сцена 20 -->
+                <article class="scene-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">20</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Комментарий Баяночки</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-2">Перед закрытым занавесом выходит <strong>Баяночка</strong>.</p>
+                    <div class="pl-4 border-l-2 border-warmGold">
+                        <p class="font-bold text-midnight">Баяночка <span class="font-normal italic text-gray-500 text-sm">(тепло, с лёгкой улыбкой):</span></p>
+                        <p class="text-gray-800">«Вот такой чудесный бал происходил в нашей сказочной стране, пока дети спали...»</p>
+                    </div>
+                </article>
+
+                <!-- Сцена 21 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">21</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">«Деревянные лошадки»</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🎵 Соло
+                        </span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">
+                        Выходит <strong>сестра Светлана</strong> и поёт песню <strong>«Деревянные лошадки»</strong>.
+                    </p>
+                </article>
+
+                <!-- Сцена 22 -->
+                <article class="scene-card has-music bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amberWood/15 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-midnight text-warmGold font-serif font-bold text-base">22</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Тихий свет перед двенадцатью</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-softGold text-amberWood text-xs font-bold">
+                            🕰️ Бой часов
+                        </span>
+                    </div>
+                    <p class="text-gray-600 italic mb-2">Снова выходит <strong>Баяночка</strong>.</p>
+                    <div class="pl-4 border-l-2 border-warmGold mb-3">
+                        <p class="font-bold text-midnight">Баяночка <span class="font-normal italic text-gray-500 text-sm">(негромко, задумчиво):</span></p>
+                        <p class="text-gray-800">«Все игрушки веселились и танцевали... И только солдатик с балериной по-прежнему стояли неподвижно, молча глядя друг на друга».</p>
+                    </div>
+                    <p class="text-gray-700 italic text-sm">Звучит мелодия из «Песни часов» и бой часов.</p>
+                </article>
+
+                <!-- Сцена 23 -->
+                <article class="scene-card bg-gradient-to-br from-white to-softGold/40 rounded-2xl p-5 sm:p-6 shadow-md border-2 border-warmGold/50 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-warmGold text-midnight font-serif font-bold text-base">23</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-midnight">Открытый финал</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-midnight text-warmGold text-xs font-bold">
+                            ✨ Продолжение следует
+                        </span>
+                    </div>
+                    <p class="text-gray-900 font-medium text-lg leading-relaxed mb-3">
+                        Занавес открывается: слева стоит балерина, справа — солдатик, смотрят друг на друга...
+                    </p>
+                    <div class="tech-remark bg-white/80 border border-dashed border-warmGold rounded-xl p-3.5 text-sm text-amberWood">
+                        <strong>📝 Пометка режиссёру:</strong> здесь возможен переход к финальной песне или светлому новогоднему/рождественскому пожеланию всем участникам и гостям.
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Блок режиссерских подсказок на доработку -->
+        <section class="bg-cream rounded-2xl border border-warmGold/40 p-6 sm:p-8 shadow-sm">
+            <h2 class="font-serif text-2xl font-bold text-midnight mb-4 flex items-center gap-2.5">
+                <span class="text-warmGold">✦</span>
+                <span>Небольшие подсказки на доработку</span>
+            </h2>
+            <ul class="space-y-3 text-gray-800 leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="text-warmGold font-bold mt-1">•</span>
+                    <div>
+                        <strong class="text-midnight">Переход к финалу (после 23-й сцены):</strong> сейчас финальная картинка обрывается на взгляде друг на друга — для черновика это выразительно и загадочно, а при доработке можно решить, будет ли после этого общая финальная песня или тёплое слово о том, что настоящая любовь и свет хранят сердце даже без слов.
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-warmGold font-bold mt-1">•</span>
+                    <div>
+                        <strong class="text-midnight">Смена декораций и теневой занавес:</strong> в 10–11 сценах ключевое место — быстрая смена реквизита за занавесом и аккуратная работа с лампой и силуэтами, чтобы паузы не затягивались.
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-midnight text-softGold/70 text-center py-6 px-4 text-xs sm:text-sm border-t border-warmGold/30">
+        <p class="font-serif text-base text-softGold mb-1">Духовно-просветительский центр «Ковчег» • Свято-Елисаветинский монастырь</p>
+        <p>Рабочий экземпляр сценария для режиссёрско-постановочной группы 🤫🎄</p>
+    </footer>
+
+    <!-- Скрипт для интерактивных фильтров -->
+    <script>
+        function toggleMusicHighlight() {
+            document.body.classList.toggle('music-only');
+            const btn = document.getElementById('toggleMusicBtn');
+            if (document.body.classList.contains('music-only')) {
+                btn.classList.add('bg-warmGold', 'text-midnight', 'font-bold');
+                btn.classList.remove('bg-indigoNight', 'text-softGold');
+            } else {
+                btn.classList.remove('bg-warmGold', 'text-midnight', 'font-bold');
+                btn.classList.add('bg-indigoNight', 'text-softGold');
+            }
+        }
+
+        function toggleTechRemarks() {
+            document.body.classList.toggle('hide-tech');
+            const btn = document.getElementById('toggleTechBtn');
+            if (document.body.classList.contains('hide-tech')) {
+                btn.classList.add('opacity-60');
+            } else {
+                btn.classList.remove('opacity-60');
+            }
+        }
+    </script>
+</body>
+</html>
