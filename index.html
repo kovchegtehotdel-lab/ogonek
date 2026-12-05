@@ -351,16 +351,25 @@
       }
 
       /* Переносим «Тех. пометки» мягкой отдельной строкой на всю ширину панели */
-      #techToggleBtn {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        padding: 6px 12px;
-        background: rgba(255, 255, 255, 0.05);
-        border-color: rgba(247, 223, 158, 0.18);
-        color: rgba(253, 250, 243, 0.88);
-        font-weight: 500;
-      }
+    #techToggleBtn {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(247, 223, 158, 0.18);
+      color: rgba(253, 250, 243, 0.88);
+      font-weight: 500;
+    }
+
+    #techCheckMark {
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    body.tech-hidden #techCheckMark {
+      color: #fca5a5;
+    }
 
       .btn-files-highlight {
         order: 2;
@@ -873,7 +882,7 @@
 
       <div class="topbar-actions">
         <button type="button" id="techToggleBtn" class="top-btn active-tech" onclick="toggleTechNotes()">
-          <span>🎛️</span>
+          <span id="techCheckMark">✓</span>
           <span id="techBtnLabel" style="white-space: nowrap;">Тех. пометки: ВКЛ</span>
         </button>
 
@@ -1856,12 +1865,15 @@
       const isHidden = document.body.classList.toggle("tech-hidden");
       const btn = document.getElementById("techToggleBtn");
       const label = document.getElementById("techBtnLabel");
+      const mark = document.getElementById("techCheckMark");
       if (isHidden) {
         btn.classList.remove("active-tech");
-        label.textContent = "Режим служб (Звук • Свет • Сцена): ВЫКЛ";
+        if (mark) mark.textContent = "☐";
+        label.textContent = "Тех. пометки: ВЫКЛ";
       } else {
         btn.classList.add("active-tech");
-        label.textContent = "Режим служб (Звук • Свет • Сцена): ВКЛ";
+        if (mark) mark.textContent = "✓";
+        label.textContent = "Тех. пометки: ВКЛ";
       }
     }
   </script>
