@@ -3,34 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>КЦ «Ковчег» • Голубой огонек на 1 января 2027</title>
+  <title>КЦ «Ковчег» • «Голубой огонёк в стране сказок» (1 января 2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-950: #0a1324;
-      --navy-900: #111f38;
-      --navy-850: #17294a;
-      --navy-800: #1e355e;
-      --gold-500: #d4a348;
-      --gold-400: #e5bc6a;
-      --gold-300: #f6dc9b;
-      --cream-50: #fdfaf3;
-      --cream-100: #f7f1e3;
-      --cream-200: #ede2cb;
-      --ink-900: #182234;
-      --ink-700: #3c4a63;
-      --ink-500: #64748b;
-      --burgundy: #7e2d3b;
-      --emerald: #215746;
-      --tech-bg: #12243f;
-      --tech-border: #3a6ea5;
-      --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --shadow-lux: 0 24px 60px rgba(5, 11, 24, 0.42);
-      --shadow-card: 0 12px 32px rgba(10, 19, 36, 0.08);
+      --bg-deep: #132038;
+      --bg-mid: #1a2c4b;
+      --bg-card: #fdfaf3;
+      --bg-card-soft: #f6efe0;
+      --gold-bright: #f7df9e;
+      --gold-main: #deb054;
+      --gold-deep: #b98229;
+      --ink-dark: #192438;
+      --ink-body: #394860;
+      --ink-muted: #64748b;
+      --accent-rose: #8a3242;
+      --accent-emerald: #205847;
+      --accent-amber: #d97706;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --shadow-hero: 0 24px 60px rgba(7, 13, 26, 0.45);
+      --shadow-soft: 0 10px 28px rgba(13, 24, 44, 0.08);
     }
 
     * {
@@ -46,646 +41,546 @@
       margin: 0;
       padding: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink-900);
-      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 36%, #13233f 100%);
-      min-height: 100vh;
-      line-height: 1.65;
+      background: linear-gradient(180deg, #121e35 0%, #172744 35%, #111d33 100%);
+      color: var(--ink-dark);
+      line-height: 1.62;
       overflow-x: hidden;
     }
 
-    /* Тонкий волшебный снегопад */
-    .snow-canvas {
+    /* Мягкие падающие снежинки и искорки */
+    .snow-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 5;
+      z-index: 4;
       overflow: hidden;
     }
 
-    .flake {
+    .snow-dot {
       position: absolute;
-      top: -24px;
-      color: rgba(255, 249, 232, 0.55);
+      top: -20px;
+      color: rgba(247, 223, 158, 0.5);
       user-select: none;
-      animation: snowfall linear infinite;
-      text-shadow: 0 0 10px rgba(246, 220, 155, 0.5);
+      animation: fall linear infinite;
     }
 
-    @keyframes snowfall {
-      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.8; }
-      85% { opacity: 0.8; }
-      100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0; }
+    @keyframes fall {
+      0% { transform: translateY(-15px) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(105vh) translateX(24px); opacity: 0; }
     }
 
-    /* Верхняя стеклянная навигация */
-    .navbar {
+    /* ВЕРХНЯЯ ПАНЕЛЬ (КАК В ПЕРВОЙ ВЕРСИИ, С ЯРКОЙ КНОПКОЙ «ФАЙЛЫ» СПРАВА) */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(10, 19, 36, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(246, 220, 155, 0.16);
-      padding: 10px 16px;
+      z-index: 60;
+      background: rgba(17, 29, 51, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(247, 223, 158, 0.16);
+      padding: 10px 20px;
     }
 
-    .navbar-inner {
-      max-width: 1140px;
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .nav-brand {
+    .brand-link {
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--gold-300);
-      font-size: 0.88rem;
+      text-decoration: none;
+      color: #fdfaf3;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      font-size: 0.92rem;
+      white-space: nowrap;
     }
 
-    .nav-pills {
+    .brand-link .star {
+      color: var(--gold-bright);
+      font-size: 1rem;
+    }
+
+    .topbar-actions {
       display: flex;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .nav-pills::-webkit-scrollbar { display: none; }
-
-    .nav-pills a {
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
       text-decoration: none;
-      color: rgba(253, 250, 243, 0.84);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      white-space: nowrap;
       transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f4efe4;
     }
 
-    .nav-pills a:hover {
-      background: rgba(246, 220, 155, 0.16);
-      border-color: var(--gold-300);
+    .top-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
     }
 
-    /* ПЕРВЫЙ ЭКРАН: ПРЕМИАЛЬНАЯ ИЛЛЮСТРАЦИЯ + ЗАГОЛОВОК */
-    .hero-showcase {
+    .top-btn.active-tech {
+      border-color: rgba(125, 211, 252, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+    }
+
+    /* Яркая акцентная кнопка «Файлы» в правом верхнем углу */
+    .btn-files-highlight {
+      background: linear-gradient(135deg, #f3c65f 0%, #d99b26 100%);
+      color: #162238;
+      border: 1px solid #ffe7a3;
+      box-shadow: 0 4px 16px rgba(222, 176, 84, 0.42);
+      font-weight: 700;
+    }
+
+    .btn-files-highlight:hover {
+      background: linear-gradient(135deg, #ffe08a 0%, #e5a932 100%);
+      color: #0e1726;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(222, 176, 84, 0.58);
+    }
+
+    /* ПЕРВЫЙ ЭКРАН: КОМПАКТНАЯ ТЁПЛАЯ ШАПКА НА ОДИН ЭКРАН ПК */
+    .hero-stage {
       position: relative;
       z-index: 2;
-      background: radial-gradient(ellipse at 50% 42%, #243b67 0%, #17294a 52%, #0d182e 100%);
-      padding: 46px 20px 54px;
-      border-bottom: 1px solid rgba(246, 220, 155, 0.22);
-      overflow: hidden;
-    }
-
-    .hero-showcase::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 22%, rgba(246, 220, 155, 0.12), transparent 36%),
-        radial-gradient(circle at 82% 28%, rgba(158, 197, 235, 0.12), transparent 40%);
-      pointer-events: none;
-    }
-
-    .hero-container {
-      max-width: 980px;
-      margin: 0 auto;
+      background: radial-gradient(ellipse at 50% 48%, #24385e 0%, #192947 58%, #132038 100%);
+      padding: 26px 20px 30px;
+      border-bottom: 1px solid rgba(247, 223, 158, 0.18);
       text-align: center;
-      position: relative;
-      z-index: 2;
     }
 
-    .monastery-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      color: var(--gold-300);
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Компактная пилюля монастыря, как на скриншоте первой версии */
+    .monastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(247, 223, 158, 0.24);
+      color: rgba(253, 250, 243, 0.88);
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      line-height: 1.35;
-      margin-bottom: 14px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
-    .monastery-title .sep {
-      display: block;
-      color: var(--gold-400);
-      font-size: 0.9rem;
-      margin: 2px 0;
-    }
-
-    .hero-h1 {
+    .hero-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.6rem, 6vw, 4.35rem);
+      font-size: clamp(2.35rem, 5vw, 3.85rem);
       font-weight: 700;
       line-height: 1.04;
       margin: 0;
       color: #ffffff;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.28);
     }
 
-    .hero-h1 span {
+    .hero-title span {
       display: block;
       font-style: italic;
-      color: var(--gold-400);
+      color: var(--gold-main);
+      font-weight: 600;
       margin-top: 2px;
     }
 
-    .hero-subtitle {
-      font-size: clamp(0.98rem, 2vw, 1.15rem);
+    .hero-desc {
+      margin: 10px auto 6px;
+      font-size: clamp(0.95rem, 1.8vw, 1.08rem);
       color: rgba(253, 250, 243, 0.88);
-      margin: 14px auto 8px;
       font-weight: 400;
-      letter-spacing: 0.01em;
     }
 
-    .hero-meta-row {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
-      margin-bottom: 18px;
+    .hero-subline {
+      font-size: 0.83rem;
+      color: var(--gold-bright);
+      opacity: 0.92;
+      margin-bottom: 8px;
     }
 
-    .meta-badge {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(246, 220, 155, 0.28);
-      color: var(--cream-50);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      backdrop-filter: blur(6px);
+    /* Сцена с Оловянным солдатиком, Балериной, Зонтиком и Часами (17:00) */
+    .hero-art-box {
+      max-width: 780px;
+      margin: 4px auto 0;
     }
 
-    /* Динамичная сцена с Оловянным солдатиком, Балериной, Зонтиком и Часами */
-    .stage-illustration-wrap {
-      max-width: 860px;
-      margin: 12px auto 0;
-      position: relative;
-    }
-
-    .stage-svg {
+    .hero-svg {
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.35));
     }
 
-    @keyframes floatUmbrella {
+    @keyframes umbrellaSway {
       0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
     }
-    @keyframes pulseAura {
+    @keyframes haloGlow {
       0%, 100% { opacity: 0.72; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.035); }
+      50% { opacity: 1; transform: scale(1.03); }
     }
-    @keyframes twinkleStar {
+    @keyframes starBlink {
       0%, 100% { opacity: 0.45; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
+      50% { opacity: 1; transform: scale(1.1); }
     }
-    @keyframes swayDancer {
-      0%, 100% { transform: rotate(-1.5deg); }
-      50% { transform: rotate(2deg); }
-    }
-    @keyframes tickMinute {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes ballerinaGrace {
+      0%, 100% { transform: rotate(-1.4deg); }
+      50% { transform: rotate(1.8deg); }
     }
 
-    .anim-umbrella {
-      transform-origin: 175px 150px;
-      animation: floatUmbrella 5.5s ease-in-out infinite;
-    }
-    .anim-aura {
-      transform-origin: 430px 148px;
-      animation: pulseAura 4.6s ease-in-out infinite;
-    }
-    .anim-star-1 { transform-origin: 140px 66px; animation: twinkleStar 3.4s ease-in-out infinite; }
-    .anim-star-2 { transform-origin: 295px 38px; animation: twinkleStar 4.1s ease-in-out infinite 0.8s; }
-    .anim-star-3 { transform-origin: 650px 72px; animation: twinkleStar 3.7s ease-in-out infinite 1.4s; }
-    .anim-star-4 { transform-origin: 730px 44px; animation: twinkleStar 4.5s ease-in-out infinite 0.4s; }
-    .anim-ballerina {
-      transform-origin: 472px 214px;
-      animation: swayDancer 4.8s ease-in-out infinite;
-    }
-    .anim-clock-hand {
-      transform-origin: 695px 168px;
-      animation: tickMinute 60s linear infinite;
-    }
+    .u-float { transform-origin: 170px 125px; animation: umbrellaSway 5.4s ease-in-out infinite; }
+    .halo-anim { transform-origin: 390px 124px; animation: haloGlow 4.5s ease-in-out infinite; }
+    .st-1 { transform-origin: 120px 64px; animation: starBlink 3.3s ease-in-out infinite; }
+    .st-2 { transform-origin: 245px 38px; animation: starBlink 4.1s ease-in-out infinite 0.7s; }
+    .st-3 { transform-origin: 530px 42px; animation: starBlink 3.7s ease-in-out infinite 1.2s; }
+    .st-4 { transform-origin: 655px 62px; animation: starBlink 4.4s ease-in-out infinite 0.4s; }
+    .b-grace { transform-origin: 426px 186px; animation: ballerinaGrace 4.8s ease-in-out infinite; }
 
-    .scroll-cue {
-      display: inline-flex;
+    /* БЫСТРАЯ НАВИГАЦИЯ ПО АКТАМ */
+    .acts-ribbon {
+      max-width: 1020px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      margin-top: 18px;
-      color: var(--gold-300);
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 3;
+    }
+
+    .act-pill-link {
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 8px 18px;
+      color: var(--gold-bright);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(247, 223, 158, 0.25);
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(246, 220, 155, 0.32);
-      background: rgba(255, 255, 255, 0.05);
-      transition: all 0.22s ease;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
     }
 
-    .scroll-cue:hover {
-      background: rgba(246, 220, 155, 0.16);
-      transform: translateY(2px);
+    .act-pill-link:hover {
+      background: rgba(247, 223, 158, 0.18);
+      color: #fff;
+      transform: translateY(-1px);
     }
 
-    /* ОСНОВНОЙ КОНТЕНТ */
-    .main-wrap {
+    /* ОСНОВНОЙ КОНТЕЙНЕР */
+    .content-shell {
+      max-width: 1020px;
+      margin: 22px auto 64px;
+      padding: 0 16px;
       position: relative;
       z-index: 2;
-      max-width: 1040px;
-      margin: -24px auto 0;
-      padding: 0 18px 72px;
     }
 
-    /* Приветственная карточка и режиссёрский замысел */
-    .intro-card {
-      background: linear-gradient(160deg, var(--cream-50) 0%, var(--cream-100) 100%);
+    /* Карточка замысла матушки Марфы */
+    .story-card {
+      background: linear-gradient(155deg, #fdfaf3 0%, #f6efe0 100%);
       border-radius: var(--radius-xl);
-      padding: 32px 34px;
-      box-shadow: var(--shadow-lux);
-      border: 1px solid rgba(212, 163, 72, 0.4);
-      margin-bottom: 26px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-hero);
+      border: 1px solid rgba(222, 176, 84, 0.38);
+      margin-bottom: 24px;
     }
 
     @media (max-width: 640px) {
-      .intro-card { padding: 22px 18px; border-radius: 22px; }
+      .story-card { padding: 20px 16px; border-radius: 20px; }
     }
 
-    .quote-marfa {
+    .marfa-quote {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: clamp(1.22rem, 2.5vw, 1.48rem);
-      line-height: 1.48;
-      color: var(--navy-900);
-      border-left: 4px solid var(--gold-500);
-      padding: 8px 0 8px 18px;
-      margin: 0 0 18px;
+      font-size: clamp(1.2rem, 2.3vw, 1.44rem);
+      line-height: 1.46;
+      color: var(--ink-dark);
+      border-left: 4px solid var(--gold-main);
+      padding: 6px 0 6px 18px;
+      margin: 0 0 16px;
     }
 
-    .group-banner {
-      background: linear-gradient(125deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      color: var(--cream-50);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      font-size: 0.93rem;
-      border: 1px solid rgba(246, 220, 155, 0.3);
+    .warm-note {
+      background: linear-gradient(135deg, #1b2d4d 0%, #243b63 100%);
+      color: #fdfaf3;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 0.91rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      border: 1px solid rgba(247, 223, 158, 0.28);
     }
 
-    /* Панель скачивания и переключателя цехов */
-    .control-panel {
-      background: var(--cream-50);
+    .ver-badge {
+      background: #fff3d1;
+      color: #6b4606;
+      border: 1px solid rgba(222, 176, 84, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ПАНЕЛЬ ФАЙЛОВ И СПИСКОВ */
+    .files-panel {
+      background: #fdfaf3;
       border-radius: var(--radius-xl);
-      padding: 26px 28px;
-      box-shadow: var(--shadow-lux);
-      border: 1px solid rgba(212, 163, 72, 0.35);
-      margin-bottom: 30px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-hero);
+      border: 2px solid rgba(222, 176, 84, 0.5);
+      margin-bottom: 28px;
+      scroll-margin-top: 72px;
     }
 
     @media (max-width: 640px) {
-      .control-panel { padding: 20px 16px; border-radius: 22px; }
+      .files-panel { padding: 18px 14px; border-radius: 20px; }
     }
 
-    .panel-top {
+    .files-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .panel-heading {
+    .files-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 700;
       margin: 0;
-      color: var(--navy-950);
+      color: var(--ink-dark);
     }
 
-    .ver-pill {
-      background: #fff3d4;
-      color: #6e4908;
-      border: 1px solid rgba(212, 163, 72, 0.55);
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .dl-grid {
+    .files-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
     }
 
-    .dl-card-btn {
+    .file-btn {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
       border-radius: 16px;
-      padding: 15px 17px;
-      text-align: left;
-      font-family: 'Inter', sans-serif;
+      padding: 15px 16px;
+      color: #ffffff;
       transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    .dl-card-btn:hover {
+    .file-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.04);
+      filter: brightness(1.05);
     }
 
-    .btn-pdf {
-      background: linear-gradient(135deg, #862f3e 0%, #5e1d28 100%);
-      color: #fff;
-      box-shadow: 0 10px 22px rgba(134, 47, 62, 0.25);
-    }
+    .f-docx { background: linear-gradient(135deg, #1d3f73 0%, #12284a 100%); box-shadow: 0 8px 20px rgba(29, 63, 115, 0.24); }
+    .f-pdf  { background: linear-gradient(135deg, #8a3242 0%, #611f2b 100%); box-shadow: 0 8px 20px rgba(138, 50, 66, 0.24); }
+    .f-txt  { background: linear-gradient(135deg, #205847 0%, #13392e 100%); box-shadow: 0 8px 20px rgba(32, 88, 71, 0.24); }
+    .f-lpdf { background: linear-gradient(135deg, #7c5620 0%, #543912 100%); box-shadow: 0 8px 20px rgba(124, 86, 32, 0.24); }
 
-    .btn-docx {
-      background: linear-gradient(135deg, #1b3b6f 0%, #102447 100%);
-      color: #fff;
-      box-shadow: 0 10px 22px rgba(27, 59, 111, 0.25);
-    }
-
-    .btn-list-txt {
-      background: linear-gradient(135deg, #215746 0%, #14382d 100%);
-      color: #fff;
-      box-shadow: 0 10px 22px rgba(33, 87, 70, 0.25);
-    }
-
-    .btn-list-pdf {
-      background: linear-gradient(135deg, #7c5822 0%, #543a13 100%);
-      color: #fff;
-      box-shadow: 0 10px 22px rgba(124, 88, 34, 0.25);
-    }
-
-    .dl-title {
+    .file-btn-top {
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .dl-sub {
+    .file-btn-sub {
       font-size: 0.77rem;
       opacity: 0.88;
       line-height: 1.35;
     }
 
-    /* Тумблер технических пометок для цехов */
-    .tech-toggle-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: #eef3fa;
-      border: 1px solid rgba(58, 110, 165, 0.28);
-    }
-
-    .tech-toggle-info {
-      font-size: 0.9rem;
-      color: var(--navy-900);
-    }
-
-    .tech-toggle-info small {
-      display: block;
-      color: var(--ink-500);
-      font-size: 0.8rem;
-    }
-
-    .switch-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--navy-900);
-      user-select: none;
-    }
-
-    .switch-input {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 48px;
-      height: 26px;
-      background: #cbd5e1;
-      border-radius: 999px;
-      position: relative;
-      cursor: pointer;
-      transition: background 0.25s ease;
-      outline: none;
-    }
-
-    .switch-input::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-      transition: transform 0.25s ease;
-    }
-
-    .switch-input:checked {
-      background: #1e4b82;
-    }
-
-    .switch-input:checked::after {
-      transform: translateX(22px);
-    }
-
-    /* Акты и карточки сцен */
-    .act-block {
-      background: var(--cream-50);
+    /* КАРТОЧКИ АКТОВ С БОГАТЫМИ ТЕМАТИЧЕСКИМИ ИЛЛЮСТРАЦИЯМИ */
+    .act-section {
+      background: #fdfaf3;
       border-radius: var(--radius-xl);
-      padding: 32px 30px;
-      box-shadow: var(--shadow-lux);
-      border: 1px solid rgba(212, 163, 72, 0.32);
-      margin-bottom: 28px;
+      padding: 28px 28px;
+      box-shadow: var(--shadow-hero);
+      border: 1px solid rgba(222, 176, 84, 0.34);
+      margin-bottom: 26px;
+      scroll-margin-top: 72px;
     }
 
     @media (max-width: 640px) {
-      .act-block { padding: 22px 16px; border-radius: 22px; }
+      .act-section { padding: 20px 14px; border-radius: 20px; }
     }
 
-    .act-top {
-      display: flex;
-      flex-wrap: wrap;
+    .act-banner {
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid rgba(212, 163, 72, 0.32);
+      gap: 18px;
+      background: linear-gradient(135deg, #172744 0%, #223861 100%);
+      border: 1px solid rgba(247, 223, 158, 0.34);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      color: #fdfaf3;
     }
 
-    .act-eyebrow {
-      font-size: 0.78rem;
+    @media (max-width: 700px) {
+      .act-banner { grid-template-columns: 1fr; text-align: center; }
+      .act-illustration { margin: 0 auto; }
+    }
+
+    .act-kicker {
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--gold-500);
+      color: var(--gold-bright);
       margin-bottom: 4px;
     }
 
-    .act-h2 {
+    .act-heading {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
       font-weight: 700;
-      margin: 0;
-      color: var(--navy-950);
+      margin: 0 0 6px;
+      color: #ffffff;
       line-height: 1.15;
     }
 
-    .act-art-pill {
-      background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      border: 1px solid rgba(246, 220, 155, 0.35);
-      border-radius: 18px;
-      padding: 10px 15px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 350px;
-      color: var(--cream-50);
-    }
-
-    .act-art-text {
+    .act-caption {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 1rem;
-      line-height: 1.28;
-      color: var(--gold-300);
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      opacity: 0.92;
+      margin: 0;
     }
 
-    .scene-item {
+    .act-illustration {
+      width: 150px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+
+    /* СЦЕНЫ */
+    .scene-card {
       background: #ffffff;
-      border: 1px solid rgba(24, 34, 52, 0.08);
-      border-left: 4px solid var(--gold-500);
+      border: 1px solid rgba(25, 36, 56, 0.08);
+      border-left: 4px solid var(--gold-main);
       border-radius: 16px;
-      padding: 17px 19px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      padding: 16px 18px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow-soft);
     }
 
-    .scene-item:hover {
-      box-shadow: 0 14px 32px rgba(10, 19, 36, 0.11);
-    }
-
-    .scene-header {
+    .scene-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
-    .scene-idx {
+    .scene-num {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 700;
-      font-size: 1.25rem;
-      color: var(--burgundy);
+      font-size: 1.24rem;
+      color: var(--accent-rose);
     }
 
-    .scene-title {
+    .scene-name {
       font-weight: 600;
-      font-size: 1.03rem;
-      color: var(--navy-950);
+      font-size: 1.02rem;
+      color: var(--ink-dark);
     }
 
-    .pill-tag {
-      font-size: 0.73rem;
+    .badge {
+      font-size: 0.72rem;
       font-weight: 600;
       padding: 2px 9px;
       border-radius: 999px;
     }
 
-    .pill-music { background: #e6f4ee; color: #194d3c; }
-    .pill-shadow { background: #ede8fa; color: #3d287a; }
-    .pill-stage { background: #fef2d6; color: #784f08; }
+    .b-music  { background: #e6f4ee; color: #194d3c; }
+    .b-shadow { background: #ede8fa; color: #3d287a; }
+    .b-stage  { background: #fef2d6; color: #784f08; }
 
-    .scene-body p {
-      margin: 6px 0;
-      font-size: 0.96rem;
-      color: var(--ink-700);
+    .scene-text p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+      color: var(--ink-body);
     }
 
-    .scene-body strong {
-      color: var(--navy-950);
+    .scene-text strong {
+      color: var(--ink-dark);
     }
 
-    .speech-box {
-      background: var(--cream-100);
+    .dialogue-card {
+      background: var(--bg-card-soft);
       border-radius: 12px;
-      padding: 11px 15px;
-      margin: 10px 0;
-      font-size: 0.94rem;
-      color: var(--ink-900);
-      border: 1px solid rgba(212, 163, 72, 0.24);
+      padding: 10px 14px;
+      margin: 9px 0;
+      font-size: 0.93rem;
+      color: var(--ink-dark);
+      border: 1px solid rgba(222, 176, 84, 0.25);
     }
 
-    /* Технические пометки для звукорежиссёра, светорежиссёра и помощников сцены */
-    .tech-cue-box {
+    /* ТЕХНИЧЕСКИЕ ПОМЕТКИ (ЗВУК • СВЕТ • СЦЕНА) — ГАРАНТИРОВАННОЕ СКРЫТИЕ ПРИ ПЕРЕКЛЮЧЕНИИ */
+    .tech-notes {
       margin-top: 10px;
-      background: linear-gradient(135deg, #132644 0%, #1b365e 100%);
+      background: linear-gradient(135deg, #142642 0%, #1d365c 100%);
       color: #f4f8ff;
       border-left: 4px solid #60a5fa;
       border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.86rem;
-      line-height: 1.5;
-      display: grid;
-      gap: 4px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      line-height: 1.48;
     }
 
-    body.hide-tech .tech-cue-box {
-      display: none;
+    body.tech-hidden .tech-notes {
+      display: none !important;
     }
 
-    .cue-line {
+    .t-row {
       display: flex;
       align-items: baseline;
       gap: 7px;
+      margin: 3px 0;
     }
 
-    .cue-badge {
+    .t-tag {
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 1px 7px;
@@ -693,1273 +588,1034 @@
       white-space: nowrap;
     }
 
-    .cue-sound { background: rgba(52, 211, 153, 0.22); color: #6ee7b7; }
-    .cue-light { background: rgba(251, 191, 36, 0.24); color: #fde68a; }
-    .cue-stage { background: rgba(147, 197, 253, 0.24); color: #bfdbfe; }
+    .t-sound { background: rgba(52, 211, 153, 0.22); color: #6ee7b7; }
+    .t-light { background: rgba(251, 191, 36, 0.24); color: #fde68a; }
+    .t-stage { background: rgba(147, 197, 253, 0.24); color: #bfdbfe; }
 
-    /* Подвал страницы (копирайт оставлен ТОЛЬКО здесь) */
-    .site-footer {
-      background: rgba(10, 19, 36, 0.92);
-      border: 1px solid rgba(246, 220, 155, 0.24);
+    /* ПОДВАЛ (КОПИРАЙТ ОСТАВЛЕН ТОЛЬКО НА WEB-СТРАНИЦЕ) */
+    .footer-box {
+      background: rgba(13, 22, 39, 0.92);
+      border: 1px solid rgba(247, 223, 158, 0.22);
       border-radius: var(--radius-xl);
-      padding: 26px 24px;
+      padding: 24px 20px;
       text-align: center;
-      color: var(--cream-100);
-      box-shadow: var(--shadow-lux);
+      color: #f6efe0;
+      box-shadow: var(--shadow-hero);
     }
 
-    .footer-meta {
-      color: var(--gold-300);
-      font-size: 0.88rem;
-      margin-bottom: 8px;
+    .footer-ver {
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+      margin-bottom: 6px;
     }
 
     .footer-copy {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: #ffffff;
-    }
-
-    /* Модальное окно предпросмотра рабочего списка PDF */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 11, 24, 0.78);
-      backdrop-filter: blur(8px);
-      padding: 18px;
-      overflow-y: auto;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .modal-card {
-      background: #ffffff;
-      color: #111827;
-      width: 100%;
-      max-width: 820px;
-      border-radius: 18px;
-      padding: 24px;
-      margin: 20px auto;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-    }
-
-    .modal-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .m-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .m-btn-print { background: #1b3b6f; color: #fff; }
-    .m-btn-close { background: #f3f4f6; color: #1f2937; }
-
-    .list-preview-area {
-      font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
-      line-height: 1.55;
-      max-height: 66vh;
-      overflow-y: auto;
-      padding: 16px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      white-space: pre-wrap;
-    }
-
-    @media print {
-      body { background: #fff !important; color: #000 !important; }
-      .snow-canvas, .navbar, .hero-showcase, .main-wrap, .modal-bar { display: none !important; }
-      .modal-overlay.open { display: block !important; position: static !important; background: none !important; padding: 0 !important; }
-      .modal-card { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      .list-preview-area { max-height: none !important; overflow: visible !important; border: none !important; background: #fff !important; padding: 0 !important; }
-      @page {
-        size: A4;
-        margin: 16mm 15mm;
-        @top-left { content: "Рабочий список номеров и сцен • КЦ «Ковчег»"; font-size: 8.5pt; color: #555; }
-        @top-right { content: "версия 05.12.2026 время 06:18"; font-size: 8.5pt; color: #555; }
-        @bottom-center { content: "Стр. " counter(page) " из " counter(pages); font-size: 8.5pt; color: #555; }
-      }
+      color: #ffffff;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
-  <div class="snow-canvas" id="snowCanvas" aria-hidden="true"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-  <!-- Верхняя панель навигации -->
-  <header class="navbar">
-    <div class="navbar-inner">
-      <div class="nav-brand">
-        <span>✨</span>
-        <span>КЦ «Ковчег» • Голубой огонек на 1 января 2027</span>
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-link">
+        <span class="star">✦</span>
+        <span>КЦ «Ковчег» • Сценарий</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" id="techToggleBtn" class="top-btn active-tech" onclick="toggleTechNotes()">
+          <span>🎛️</span>
+          <span id="techBtnLabel">Тех. пометки: ВКЛ</span>
+        </button>
+
+        <a href="#files" class="top-btn btn-files-highlight">
+          <span>📂</span>
+          <span>Файлы</span>
+        </a>
       </div>
-      <nav class="nav-pills" aria-label="Разделы сценария">
-        <a href="#files">Файлы и цеха</a>
-        <a href="#act1">Акт I</a>
-        <a href="#act2">Акт II</a>
-        <a href="#act3">Акт III</a>
-        <a href="#act4">Акт IV</a>
-        <a href="#act5">Акт V</a>
-        <a href="#act6">Акт VI</a>
-      </nav>
     </div>
   </header>
 
-  <!-- ПЕРВЫЙ ЭКРАН: ВОЛШЕБНАЯ ИЛЛЮСТРАЦИЯ С ОЛОВЯННЫМ СОЛДАТИКОМ, БАЛЕРИНОЙ, ЗОНТИКОМ И ЧАСАМИ -->
-  <section class="hero-showcase">
-    <div class="hero-container">
-      <div class="monastery-title">
-        Свято-Елисаветинский монастырь
-        <span class="sep">•</span>
-        Культурный духовно-просветительский центр «Ковчег»
-      </div>
+  <!-- ПЕРВЫЙ ЭКРАН: КОМПАКТНАЯ ТЁПЛАЯ ШАПКА КАК В ПЕРВОЙ ВЕРСИИ -->
+  <section class="hero-stage" id="top">
+    <div class="hero-inner">
+      <div class="monastery-pill">СВЯТО-ЕЛИСАВЕТИНСКИЙ МОНАСТЫРЬ • КЦ «КОВЧЕГ»</div>
 
-      <h1 class="hero-h1">
-        «Голубой огонёк»
-        <span>в стране сказок</span>
+      <h1 class="hero-title">
+        «Голубой огонёк
+        <span>в стране сказок»</span>
       </h1>
 
-      <p class="hero-subtitle">Сценарная основа новогоднего музыкального вечера</p>
+      <p class="hero-desc">Сценарная основа новогоднего музыкального вечера</p>
+      <div class="hero-subline">Кафе в Ковчеге • 1 января 2027 • Режиссёр: матушка Марфа</div>
 
-      <div class="hero-meta-row">
-        <span class="meta-badge">☕ Кафе в Ковчеге</span>
-        <span class="meta-badge">📅 1 января 2027</span>
-        <span class="meta-badge">🎭 Режиссёр: матушка Марфа</span>
-      </div>
-
-      <!-- Авторская динамическая иллюстрация в стиле первого макета -->
-      <div class="stage-illustration-wrap">
-        <svg class="stage-svg" viewBox="0 0 860 280" role="img" aria-label="Золотые силуэты Оловянного солдатика и Балерины в ореоле света, парящий зонтик Оле Лукойе, старинные часы и звёзды">
+      <!-- Волшебная иллюстрация: Оловянный солдатик, Балерина, Зонтик Оле Лукойе и Часы на 17:00 -->
+      <div class="hero-art-box">
+        <svg class="hero-svg" viewBox="0 0 780 225" role="img" aria-label="Золотые силуэты Оловянного солдатика и Балерины в ореоле света, зонтик Оле Лукойе, звёзды и старинные часы на 17:00">
           <defs>
-            <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f6dc9b" stop-opacity="0.34" />
-              <stop offset="55%" stop-color="#d4a348" stop-opacity="0.12" />
-              <stop offset="100%" stop-color="#17294a" stop-opacity="0" />
+            <radialGradient id="warmHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f7df9e" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#deb054" stop-opacity="0.11" />
+              <stop offset="100%" stop-color="#192947" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="goldRich" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f9e4a6" />
-              <stop offset="50%" stop-color="#dca94c" />
-              <stop offset="100%" stop-color="#b47e28" />
+            <linearGradient id="goldTone" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fae6ab" />
+              <stop offset="52%" stop-color="#deb054" />
+              <stop offset="100%" stop-color="#b57d24" />
             </linearGradient>
-            <linearGradient id="stageArc" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#d4a348" stop-opacity="0.15" />
-              <stop offset="50%" stop-color="#f6dc9b" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#d4a348" stop-opacity="0.15" />
+            <linearGradient id="arcLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#deb054" stop-opacity="0.1" />
+              <stop offset="50%" stop-color="#f7df9e" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#deb054" stop-opacity="0.1" />
             </linearGradient>
           </defs>
 
-          <!-- Мягкое сияние за героями -->
-          <circle cx="430" cy="148" r="118" fill="url(#centerGlow)" class="anim-aura" />
-          <circle cx="430" cy="148" r="78" fill="none" stroke="#e5bc6a" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.7" class="anim-aura" />
+          <!-- Ореол света вокруг солдатика и балерины -->
+          <circle cx="390" cy="124" r="96" fill="url(#warmHalo)" class="halo-anim" />
+          <circle cx="390" cy="124" r="64" fill="none" stroke="#e5bc6a" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.68" class="halo-anim" />
 
-          <!-- Звёзды -->
-          <g class="anim-star-1">
-            <polygon points="140,52 144,62 154,66 144,70 140,80 136,70 126,66 136,62" fill="#f9e4a6" />
-          </g>
-          <g class="anim-star-2">
-            <polygon points="295,28 298,35 305,38 298,41 295,48 292,41 285,38 292,35" fill="#f9e4a6" />
-          </g>
-          <g class="anim-star-3">
-            <polygon points="650,58 654,68 664,72 654,76 650,86 646,76 636,72 646,68" fill="#f9e4a6" />
-          </g>
-          <g class="anim-star-4">
-            <polygon points="730,32 733,40 741,44 733,48 730,56 727,48 719,44 727,40" fill="#f9e4a6" />
-          </g>
-          <circle cx="205" cy="112" r="2.2" fill="#f6dc9b" opacity="0.8" />
-          <circle cx="152" cy="192" r="2.2" fill="#f6dc9b" opacity="0.7" />
-          <circle cx="578" cy="108" r="2.4" fill="#f6dc9b" opacity="0.75" />
+          <!-- Четырёхлучевые звёзды -->
+          <polygon points="120,52 123,61 132,64 123,67 120,76 117,67 108,64 117,61" fill="#fae6ab" class="st-1" />
+          <polygon points="245,30 247,36 253,38 247,40 245,46 243,40 237,38 243,36" fill="#fae6ab" class="st-2" />
+          <polygon points="530,33 532,40 539,42 532,44 530,51 528,44 521,42 528,40" fill="#fae6ab" class="st-3" />
+          <polygon points="655,50 658,59 667,62 658,65 655,74 652,65 643,62 652,59" fill="#fae6ab" class="st-4" />
+          <circle cx="195" cy="96" r="2" fill="#f7df9e" opacity="0.75" />
+          <circle cx="145" cy="162" r="2" fill="#f7df9e" opacity="0.7" />
+          <circle cx="515" cy="92" r="2.2" fill="#f7df9e" opacity="0.7" />
 
-          <!-- Зонтик Оле Лукойе слева -->
-          <g class="anim-umbrella">
-            <path d="M 122 152 Q 175 104 228 152 Q 201 143 175 152 Q 149 143 122 152 Z" fill="rgba(246,220,155,0.14)" stroke="url(#goldRich)" stroke-width="2.4" />
-            <path d="M 175 117 L 175 204 Q 175 215 164 215 Q 156 215 156 207" fill="none" stroke="url(#goldRich)" stroke-width="3" stroke-linecap="round" />
+          <!-- Зонтик Оле Лукойе -->
+          <g class="u-float">
+            <path d="M 122 128 Q 170 84 218 128 Q 194 120 170 128 Q 146 120 122 128 Z" fill="rgba(247, 223, 158, 0.14)" stroke="url(#goldTone)" stroke-width="2.2" />
+            <path d="M 170 96 L 170 175 Q 170 185 160 185 Q 153 185 153 178" fill="none" stroke="url(#goldTone)" stroke-width="2.6" stroke-linecap="round" />
           </g>
 
-          <!-- Стойкий Оловянный Солдатик (слева в центре) -->
+          <!-- Стойкий Оловянный Солдатик -->
           <g>
-            <!-- Подставка -->
-            <ellipse cx="385" cy="222" rx="22" ry="4.5" fill="url(#goldRich)" />
-            <!-- Одна нога -->
-            <rect x="380" y="176" width="10" height="45" rx="4" fill="url(#goldRich)" />
-            <!-- Мундир -->
-            <path d="M 369 132 L 401 132 L 397 175 L 373 175 Z" fill="url(#goldRich)" />
-            <!-- Ружьё -->
-            <line x1="406" y1="112" x2="406" y2="178" stroke="#f9e4a6" stroke-width="3.2" stroke-linecap="round" />
-            <!-- Голова -->
-            <circle cx="385" cy="117" r="9.5" fill="url(#goldRich)" />
-            <!-- Кивер -->
-            <path d="M 374 92 L 396 92 L 393 107 L 377 107 Z" fill="url(#goldRich)" />
-            <rect x="373" y="106" width="24" height="3" rx="1.5" fill="#f9e4a6" />
+            <ellipse cx="352" cy="193" rx="19" ry="4" fill="url(#goldTone)" />
+            <rect x="347.5" y="152" width="9" height="40" rx="3.5" fill="url(#goldTone)" />
+            <path d="M 338 113 L 366 113 L 362 151 L 342 151 Z" fill="url(#goldTone)" />
+            <line x1="370" y1="96" x2="370" y2="154" stroke="#fae6ab" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="352" cy="100" r="8.5" fill="url(#goldTone)" />
+            <path d="M 342 78 L 362 78 L 359 91 L 345 91 Z" fill="url(#goldTone)" />
+            <rect x="341" y="90" width="22" height="2.6" rx="1.3" fill="#fae6ab" />
           </g>
 
-          <!-- Бумажная Балерина на одной ноге (справа в центре) -->
-          <g class="anim-ballerina">
-            <!-- Подставка -->
-            <ellipse cx="472" cy="222" rx="22" ry="4.5" fill="url(#goldRich)" />
-            <!-- Опорная нога -->
-            <rect x="468.5" y="174" width="7" height="47" rx="3.5" fill="url(#goldRich)" />
-            <!-- Пачка -->
-            <ellipse cx="472" cy="171" rx="28" ry="7.5" fill="url(#goldRich)" />
-            <path d="M 472 170 L 496 158" stroke="#f9e4a6" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Лиф -->
-            <path d="M 464 138 L 480 138 L 477 166 L 467 166 Z" fill="url(#goldRich)" />
-            <!-- Голова -->
-            <circle cx="472" cy="126" r="8.5" fill="url(#goldRich)" />
-            <!-- Руки, поднятые венком вверх -->
-            <path d="M 464 140 Q 450 124 463 110" fill="none" stroke="url(#goldRich)" stroke-width="3.5" stroke-linecap="round" />
-            <path d="M 480 140 Q 494 124 481 110" fill="none" stroke="url(#goldRich)" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Бумажная Балерина -->
+          <g class="b-grace">
+            <ellipse cx="426" cy="193" rx="19" ry="4" fill="url(#goldTone)" />
+            <rect x="423" y="150" width="6.2" height="42" rx="3" fill="url(#goldTone)" />
+            <ellipse cx="426" cy="147" rx="25" ry="6.5" fill="url(#goldTone)" />
+            <path d="M 426 146 L 447 136" stroke="#fae6ab" stroke-width="3" stroke-linecap="round" />
+            <path d="M 419 118 L 433 118 L 430.5 143 L 421.5 143 Z" fill="url(#goldTone)" />
+            <circle cx="426" cy="107" r="7.5" fill="url(#goldTone)" />
+            <path d="M 419 120 Q 407 106 418 94" fill="none" stroke="url(#goldTone)" stroke-width="3" stroke-linecap="round" />
+            <path d="M 433 120 Q 445 106 434 94" fill="none" stroke="url(#goldTone)" stroke-width="3" stroke-linecap="round" />
           </g>
 
-          <!-- Старинные часы справа -->
+          <!-- Старинные часы (стрелки показывают ровно 17:00) -->
           <g>
-            <circle cx="695" cy="168" r="36" fill="rgba(16, 32, 59, 0.72)" stroke="url(#goldRich)" stroke-width="2.8" />
-            <circle cx="695" cy="168" r="29" fill="none" stroke="#e5bc6a" stroke-width="1" stroke-dasharray="2 4" opacity="0.85" />
-            <circle cx="695" cy="168" r="3" fill="#f9e4a6" />
-            <!-- Часовая стрелка (без 5 двенадцать) -->
-            <line x1="695" y1="168" x2="682" y2="152" stroke="#f9e4a6" stroke-width="2.8" stroke-linecap="round" />
-            <!-- Минутная стрелка -->
-            <line x1="695" y1="168" x2="695" y2="145" stroke="#dca94c" stroke-width="2.2" stroke-linecap="round" class="anim-clock-hand" />
+            <circle cx="622" cy="145" r="32" fill="rgba(16, 28, 52, 0.72)" stroke="url(#goldTone)" stroke-width="2.5" />
+            <circle cx="622" cy="145" r="25.5" fill="none" stroke="#e5bc6a" stroke-width="0.9" stroke-dasharray="2 3.5" opacity="0.85" />
+            <!-- Риски 12 и 5 часов -->
+            <line x1="622" y1="118" x2="622" y2="122" stroke="#fae6ab" stroke-width="1.8" />
+            <line x1="635" y1="167" x2="633" y2="164" stroke="#fae6ab" stroke-width="1.8" />
+            <circle cx="622" cy="145" r="2.8" fill="#fae6ab" />
+            <!-- Минутная стрелка на 12 (00 минут) -->
+            <line x1="622" y1="145" x2="622" y2="122" stroke="#fae6ab" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Часовая стрелка на 5 (17:00) -->
+            <line x1="622" y1="145" x2="631" y2="160" stroke="#deb054" stroke-width="2.8" stroke-linecap="round" />
           </g>
 
-          <!-- Изящная линия сцены -->
-          <path d="M 70 236 Q 430 220 790 236" fill="none" stroke="url(#stageArc)" stroke-width="2.6" stroke-linecap="round" />
+          <!-- Линия сцены -->
+          <path d="M 65 206 Q 390 191 715 206" fill="none" stroke="url(#arcLine)" stroke-width="2.2" stroke-linecap="round" />
         </svg>
       </div>
-
-      <a href="#script-start" class="scroll-cue">Перейти к сценарию и рабочим файлам ↓</a>
     </div>
+
+    <!-- Навигация по актам -->
+    <nav class="acts-ribbon" aria-label="Навигация по актам">
+      <a href="#act1" class="act-pill-link">Акт I • Путь в сказку</a>
+      <a href="#act2" class="act-pill-link">Акт II • Подарок и тени</a>
+      <a href="#act3" class="act-pill-link">Акт III • Ночной бал</a>
+      <a href="#act4" class="act-pill-link">Акт IV • Полночь</a>
+      <a href="#act5" class="act-pill-link">Акт V • Кораблик и рыба</a>
+      <a href="#act6" class="act-pill-link">Акт VI • Молитва и финал</a>
+    </nav>
   </section>
 
   <!-- ОСНОВНОЙ КОНТЕНТ -->
-  <main class="main-wrap" id="script-start">
+  <main class="content-shell">
     <!-- Режиссёрский замысел -->
-    <section class="intro-card">
-      <blockquote class="quote-marfa">
+    <section class="story-card">
+      <blockquote class="marfa-quote">
         «В этой непростой земной жизни сделать людям небольшое праздничное утешение, передать лучик добра и света… Задумка нашей музыкальной истории — через известную сказку и добрые душевные песни затронуть внутренние струнки души, чтобы человеку вспомнились ощущения детства — предвкушение радости, когда детская чистая душа тоньше чувствует присутствие Бога и Его Любовь, которой пронизан этот мир».
       </blockquote>
-      <div class="group-banner">
+      <div class="warm-note">
         <div>
           <strong>Свято-Елисаветинский монастырь • КЦ «Ковчег»</strong><br>
           Рабочий экземпляр сценария для вдохновения режиссёрско-постановочной группы 🤫🎄
         </div>
-        <span class="ver-pill">версия 05.12.2026 время 06:18</span>
+        <span class="ver-badge">версия 05.12.2026 время 06:18</span>
       </div>
     </section>
 
-    <!-- ФАЙЛЫ И ПЕРЕКЛЮЧАТЕЛЬ ТЕХНИЧЕСКИХ ЦЕХОВ -->
-    <section id="files" class="control-panel">
-      <div class="panel-top">
-        <h2 class="panel-heading">Файлы сценария и рабочий список номеров</h2>
-        <span class="ver-pill">версия 05.12.2026 время 06:18</span>
+    <!-- БЛОК ФАЙЛОВ ДЛЯ СКАЧИВАНИЯ (ПРЯМЫЕ ССЫЛКИ НА ФАЙЛЫ В РЕПОЗИТОРИИ GITHUB) -->
+    <section id="files" class="files-panel">
+      <div class="files-header">
+        <h2 class="files-title">Файлы сценария и рабочий список номеров</h2>
+        <span class="ver-badge">версия 05.12.2026 время 06:18</span>
       </div>
 
-      <!-- Конфигурация имён файлов на GitHub задаётся в CONFIG.files внизу скрипта -->
-      <div class="dl-grid">
-        <a id="linkDocx" href="scenarij_kovcheg_05-12-2026_06-18.docx" download class="dl-card-btn btn-docx">
-          <span class="dl-title">📝 Скачать DOCX</span>
-          <span class="dl-sub">Отформатированный сценарий • версия 05.12.2026 время 06:18</span>
+      <div class="files-grid">
+        <a id="dlDocx" href="scenarij_kovcheg_05-12-2026_06-18.docx" download class="file-btn f-docx">
+          <span class="file-btn-top">📝 Скачать сценарий (DOCX)</span>
+          <span class="file-btn-sub">Отформатированный текст • версия 05.12.2026 время 06:18</span>
         </a>
 
-        <a id="linkPdf" href="scenarij_kovcheg_05-12-2026_06-18.pdf" download class="dl-card-btn btn-pdf">
-          <span class="dl-title">📄 Скачать PDF</span>
-          <span class="dl-sub">Готовый PDF-файл сценария • версия 05.12.2026 время 06:18</span>
+        <a id="dlPdf" href="scenarij_kovcheg_05-12-2026_06-18.pdf" download class="file-btn f-pdf">
+          <span class="file-btn-top">📄 Скачать сценарий (PDF)</span>
+          <span class="file-btn-sub">Готовый PDF для печати • версия 05.12.2026 время 06:18</span>
         </a>
 
-        <button type="button" class="dl-card-btn btn-list-txt" onclick="downloadWorkListTxt()">
-          <span class="dl-title">📋 Скачать: Рабочий список номеров и сцен (TXT)</span>
-          <span class="dl-sub">Для отправки в Telegram • версия 05.12.2026 время 06:18</span>
-        </button>
+        <a id="dlListTxt" href="rabochij_spisok_nomerov_05-12-2026_06-18.txt" download class="file-btn f-txt">
+          <span class="file-btn-top">📋 Рабочий список номеров (TXT)</span>
+          <span class="file-btn-sub">Для отправки в Telegram • версия 05.12.2026 время 06:18</span>
+        </a>
 
-        <button type="button" class="dl-card-btn btn-list-pdf" onclick="openWorkListPdfModal()">
-          <span class="dl-title">🖨️ Скачать: Рабочий список номеров и сцен (PDF)</span>
-          <span class="dl-sub">Удобный печатный лист для режиссёра • версия 05.12.2026 время 06:18</span>
-        </button>
-      </div>
-
-      <div class="tech-toggle-bar">
-        <div class="tech-toggle-info">
-          <strong>Режим технических служб (Звук • Свет • Сцена)</strong>
-          <small>Показывать или скрывать подсказки для звукорежиссёра, светорежиссёра и помощников сцены</small>
-        </div>
-        <label class="switch-label">
-          <input type="checkbox" id="techSwitch" class="switch-input" checked onchange="toggleTechCues(this.checked)">
-          <span id="techSwitchText">Включено</span>
-        </label>
+        <a id="dlListPdf" href="rabochij_spisok_nomerov_05-12-2026_06-18.pdf" download class="file-btn f-lpdf">
+          <span class="file-btn-top">🖨️ Рабочий список номеров (PDF)</span>
+          <span class="file-btn-sub">Печатный лист режиссёра • версия 05.12.2026 время 06:18</span>
+        </a>
       </div>
     </section>
 
     <!-- АКТ I -->
-    <section id="act1" class="act-block">
-      <div class="act-top">
+    <section id="act1" class="act-section">
+      <div class="act-banner">
         <div>
-          <div class="act-eyebrow">Акт I • Сцены 1–6</div>
-          <h2 class="act-h2">Предчувствие сказки и путь в волшебную страну</h2>
+          <div class="act-kicker">Акт I • Сцены 1–6</div>
+          <h2 class="act-heading">Предчувствие сказки и путь в волшебную страну</h2>
+          <p class="act-caption">Тёплые мелодии в зале, благословение батюшки, зонтик Оле Лукойе и Баяночка</p>
         </div>
-        <div class="act-art-pill">
-          <svg viewBox="0 0 64 64" width="52" height="52">
-            <circle cx="32" cy="32" r="29" fill="#132644" stroke="#f6dc9b" stroke-width="1.5"/>
-            <path d="M14 38 Q32 14 50 38 Q41 33 32 38 Q23 33 14 38 Z" fill="#e5bc6a"/>
-            <path d="M32 38 L32 51 Q32 55 28 55" stroke="#fdfaf3" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          </svg>
-          <div class="act-art-text">Занавес-экран «два в одном», Оле Лукойе и Баяночка</div>
-        </div>
+        <!-- Иллюстрация Акта I: Театральный занавес, зонтик Оле Лукойе и звёзды -->
+        <svg class="act-illustration" viewBox="0 0 150 88" aria-hidden="true">
+          <rect x="6" y="6" width="138" height="76" rx="14" fill="#101d34" stroke="#deb054" stroke-width="1.2"/>
+          <path d="M 16 14 Q 44 36 22 74 L 16 74 Z" fill="#8a3242" opacity="0.88"/>
+          <path d="M 134 14 Q 106 36 128 74 L 134 74 Z" fill="#8a3242" opacity="0.88"/>
+          <path d="M 48 44 Q 75 20 102 44 Q 88 39 75 44 Q 62 39 48 44 Z" fill="#f7df9e"/>
+          <path d="M 75 28 L 75 66 Q 75 71 70 71" stroke="#fae6ab" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="48" cy="24" r="2" fill="#fae6ab"/>
+          <circle cx="104" cy="22" r="2" fill="#fae6ab"/>
+        </svg>
       </div>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 1.</span>
-          <span class="scene-title">Настройка зала</span>
-          <span class="pill-tag pill-music">Музыка</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 1.</span>
+          <span class="scene-name">Настройка зала</span>
+          <span class="badge b-music">Музыка</span>
         </div>
-        <div class="scene-body">
-          <p>Перед началом истории звучит запись тёплых мелодий, которые уже создают особое предпраздничное настроение. Занавес закрыт (в перспективе — занавес и теневой театр два в одном).</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Мягкий фоновый плейлист до начала; плавный фейд-аут перед выходом батюшки.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Приглушённый тёплый зал, дежурная подсветка закрытого занавеса.</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Занавес полностью закрыт; проверка натяжения полотна под будущий теневой экран.</div>
+        <div class="scene-text">
+          <p>Перед началом истории звучит запись тёплых мелодий, создающих предпраздничное настроение. Занавес закрыт (в перспективе — занавес и теневой театр два в одном).</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Мягкий предпраздничный фон в зале; плавное уведение перед словом батюшки.</div>
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Тёплая дежурная подсветка занавеса и столиков кафе.</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Занавес закрыт; проверка натяжения полотна «два в одном» под теневой театр.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 2.</span>
-          <span class="scene-title">Слово батюшки</span>
-          <span class="pill-tag pill-stage">Занавес закрыт</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 2.</span>
+          <span class="scene-name">Слово батюшки</span>
+          <span class="badge b-stage">Занавес закрыт</span>
         </div>
-        <div class="scene-body">
-          <p>Фоновая музыка стихает. При закрытом занавесе звучит приветственное и благословенное слово батюшки.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Радиомикрофон для батюшки готов заранее.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Мягкий фронтальный луч на батюшку перед закрытым занавесом.</div>
+        <div class="scene-text">
+          <p>Занавес закрыт, звучит приветственное и благословенное слово батюшки.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Радиомикрофон батюшки.</div>
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Мягкий фронтальный луч на батюшку перед закрытым занавесом.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 3.</span>
-          <span class="scene-title">«Песня о сказке»</span>
-          <span class="pill-tag pill-music">Вокал и хореография</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 3.</span>
+          <span class="scene-name">«Песня о сказке»</span>
+          <span class="badge b-music">Вокал и танец</span>
         </div>
-        <div class="scene-body">
-          <p>Занавес открывается. На сцене <strong>Милена</strong> и <strong>Максим</strong> исполняют «Песню о сказке» Никитиных; дети хореографа <strong>Ирины Берко</strong> поддерживают номер танцем.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Минусовка «Песня о сказке» + 2 вокальных микрофона (Милена, Максим).</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Открытие занавеса по началу вступления.</div>
+        <div class="scene-text">
+          <p>Занавес открывается, на сцене <strong>Милена</strong> и <strong>Максим</strong> исполняют «Песню о сказке» Никитиных, дети хореографа <strong>Ирины Берко</strong> поддерживают номер танцем.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Минусовка «Песня о сказке» + 2 вокальных микрофона (Милена, Максим).</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Открытие занавеса с первыми тактами музыки.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 4.</span>
-          <span class="scene-title">Оле Лукойе и Баяночка</span>
-          <span class="pill-tag pill-music">Диалог и песня</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 4.</span>
+          <span class="scene-name">Оле Лукойе и Баяночка</span>
+          <span class="badge b-music">Диалог и песня</span>
         </div>
-        <div class="scene-body">
-          <p>Появляется <strong>Оле Лукойе</strong>: не смотрит в зал, недовольно бурчит, что ни одного выходного, когда уже пенсия, опять идти к непослушным детям; надевает шапку, поправляет одежду. Обнаруживает, что нет любимого зонтика, зовёт Баяночку.</p>
-          <p>Появляется <strong>сестра Людмила</strong> (<strong>Баяночка</strong>) радостная, с зонтиком. Сразу замечает людей в зале, показывает на них Оле Лукойе — он мгновенно преображается, делает сценический вид, улыбается, и они вместе поют песню про Оле Лукойе.</p>
-          <div class="speech-box">
-            <strong>Баяночка (в зал):</strong> Сегодня мы с вами совершим необыкновенное путешествие в сказочную страну.<br>
-            <strong>Оле Лукойе:</strong> А всем ли присутствующим туда можно? Может, кто-то непослушный?<br>
-            <strong>Баяночка:</strong> Все тут хорошие и послушные и достойны оказаться в сказочной стране!
+        <div class="scene-text">
+          <p>Появляется <strong>Оле Лукойе</strong>, ворчит, что ни одного выходного, когда пенсия, опять идти к непослушным детям; надевает шапку, поправляет одежду, не смотрит в зал. Замечает, что нет зонтика, зовёт Баяночку. Выходит <strong>сестра Людмила</strong> (<strong>Баяночка</strong>) радостная с зонтиком, видит зрителей, показывает Оле Лукойе — он преображается, улыбается; поют песню про Оле Лукойе.</p>
+          <div class="dialogue-card">
+            <strong>Баяночка:</strong> Сегодня мы совершим путешествие в сказочную страну!<br>
+            <strong>Оле Лукойе:</strong> А всем ли туда можно и нет ли непослушных?<br>
+            <strong>Баяночка:</strong> Все тут хорошие и послушные и достойны сказочной страны!
           </div>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Микрофон Оле Лукойе, микрофон Баяночки, фонограмма песни про Оле Лукойе.</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Реквизит: зонтик Оле Лукойе у Баяночки за кулисами.</div>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Микрофоны Оле Лукойе и Баяночки + фонограмма песни про Оле Лукойе.</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Реквизит: зонтик Оле Лукойе у Баяночки за кулисами.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 5.</span>
-          <span class="scene-title">«Сказки гуляют по свету»</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 5.</span>
+          <span class="scene-name">«Сказки гуляют по свету»</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
+        <div class="scene-text">
           <p>Выходят <strong>«Весёлые ребята»</strong>, поют песню Валентины Толкуновой «Сказки гуляют по свету». После песни занавес закрывается.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Закрыть занавес сразу после финального аккорда; за занавесом выставить ёлку, столик с игрушками, бумажную балерину у картонного дворца и камин со светодиодами.</div>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Закрыть занавес после финала песни; за занавесом выставить ёлку, столик с игрушками, бумажную балерину у дворца на картоне и камин со светодиодами.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 6.</span>
-          <span class="scene-title">Прибытие в страну сказок</span>
-          <span class="pill-tag pill-stage">Авансцена</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 6.</span>
+          <span class="scene-name">Прибытие в страну сказок</span>
+          <span class="badge b-stage">Авансцена</span>
         </div>
-        <div class="scene-body">
-          <p>Выходит <strong>Баяночка</strong>: вот мы и прибыли в страну сказок. Предлагает усаживаться поудобнее и напоминает, что каждый в зале — не просто зритель, а участник происходящего, чьи помощь и поддержка понадобятся.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Авансцена освещена, основной свет сцены приглушён до окончания перестановки декораций.</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Включить мерцающие светодиоды внутри камина перед открытием занавеса.</div>
+        <div class="scene-text">
+          <p>Выходит <strong>Баяночка</strong>: прибыли в страну сказок; каждый в зале — участник, чьи помощь и поддержка понадобятся.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Луч на Баяночку перед занавесом; включить мерцающие светодиоды в камине за занавесом.</div>
           </div>
         </div>
       </article>
     </section>
 
     <!-- АКТ II -->
-    <section id="act2" class="act-block">
-      <div class="act-top">
+    <section id="act2" class="act-section">
+      <div class="act-banner">
         <div>
-          <div class="act-eyebrow">Акт II • Сцены 7–14</div>
-          <h2 class="act-h2">Подарок под ёлочкой, теневой театр и тролль</h2>
+          <div class="act-kicker">Акт II • Сцены 7–14</div>
+          <h2 class="act-heading">Подарок под ёлочкой, теневой театр и тролль</h2>
+          <p class="act-caption">Коробка с солдатиками, марш театра сестры Лилии, теневые силуэты и ария</p>
         </div>
-        <div class="act-art-pill">
-          <svg viewBox="0 0 64 64" width="52" height="52">
-            <circle cx="32" cy="32" r="29" fill="#132644" stroke="#f6dc9b" stroke-width="1.5"/>
-            <polygon points="32,12 20,30 26,30 16,46 48,46 38,30 44,30" fill="#215746" stroke="#e5bc6a" stroke-width="1.4"/>
-            <rect x="29" y="46" width="6" height="7" fill="#b47e28"/>
-            <circle cx="32" cy="12" r="3" fill="#f9e4a6"/>
-          </svg>
-          <div class="act-art-text">Ёлка, мерцающий камин, теневой экран и ария солдатика</div>
-        </div>
+        <!-- Иллюстрация Акта II: Новогодняя ёлка, подарок и уютный камин -->
+        <svg class="act-illustration" viewBox="0 0 150 88" aria-hidden="true">
+          <rect x="6" y="6" width="138" height="76" rx="14" fill="#101d34" stroke="#deb054" stroke-width="1.2"/>
+          <polygon points="48,16 32,40 40,40 26,64 70,64 56,40 64,40" fill="#205847" stroke="#deb054" stroke-width="1.2"/>
+          <rect x="44" y="64" width="8" height="9" fill="#b98229"/>
+          <circle cx="48" cy="15" r="3.5" fill="#fae6ab"/>
+          <rect x="76" y="52" width="18" height="16" rx="2" fill="#8a3242" stroke="#f7df9e" stroke-width="1.2"/>
+          <line x1="85" y1="52" x2="85" y2="68" stroke="#f7df9e" stroke-width="1.5"/>
+          <rect x="104" y="42" width="26" height="28" rx="3" fill="#2b1e24" stroke="#deb054" stroke-width="1.4"/>
+          <path d="M 111 66 Q 117 48 123 66 Z" fill="#f59e0b"/>
+        </svg>
       </div>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 7.</span>
-          <span class="scene-title">Ёлка, камин и подарок Яши</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 7.</span>
+          <span class="scene-name">Ёлка, камин и подарок Яши</span>
         </div>
-        <div class="scene-body">
-          <p>Занавес открывается. На сцене ёлка и столик с игрушками. Бумажная балерина отдельно на хорошо видном месте на фоне нарисованного на картоне дворца. В уголке камин из цветной прозрачной бумаги и мерцающих внутри светодиодов.</p>
-          <p>Выбегает <strong>Яша</strong>, смотрит под ёлочку, достаёт оттуда большую коробку и очень радуется. Подходят <strong>Аня</strong> и няня (<strong>послушница Иоанна</strong>). Яша показывает подарок: на коробке изображены солдатики; вынимает одного, рассматривает со счастливым видом и уходит со сцены вместе с Аней, няней и коробкой.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Проверить видимость бумажной балерины у дворца со всех столиков кафе; коробка с солдатиками заранее под ёлкой.</div>
+        <div class="scene-text">
+          <p>Занавес открывается: ёлка, столик с игрушками, бумажная балерина на фоне дворца на картоне, камин из цветной прозрачной бумаги и мерцающих светодиодов. Выбегает <strong>Яша</strong>, достаёт из-под ёлочки большую коробку, радуется. Подходят <strong>Аня</strong> и няня (<strong>послушница Иоанна</strong>). На коробке изображены солдатики; Яша вынимает одного и рассматривает. Уходит с Аней, няней и коробкой.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Бумажная балерина на фоне картонного дворца должна хорошо просматриваться со всех столиков кафе.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 8.</span>
-          <span class="scene-title">Марш солдатиков</span>
-          <span class="pill-tag pill-music">Марш и танец</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 8.</span>
+          <span class="scene-name">Марш солдатиков</span>
+          <span class="badge b-music">Марш и танец</span>
         </div>
-        <div class="scene-body">
-          <p>Вдруг слышен звук марша: идут со стороны дверей <strong>дети-солдатики</strong> (из театра <strong>сестры Лилии</strong>), маршируют, поют, танцуют.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Фонограмма марша солдатиков с нарастанием при входе со стороны дверей зала.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Подсветка прохода в зале для безопасного движения детей-солдатиков к сцене.</div>
+        <div class="scene-text">
+          <p>Звучит марш, со стороны дверей идут <strong>дети-солдатики</strong> (из театра <strong>сестры Лилии</strong>), маршируют, поют, танцуют.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Фонограмма марша солдатиков на выход из дверей зала.</div>
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Мягкая подсветка прохода в зале при движении детей к сцене.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 9.</span>
-          <span class="scene-title">Встреча с Оле Лукойе</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 9.</span>
+          <span class="scene-name">Встреча с Оле Лукойе</span>
         </div>
-        <div class="scene-body">
-          <p>Когда солдатики приближаются к сцене, на ней появляется <strong>Оле Лукойе</strong>: спрашивает, кто разрешил выскочить из сказки, призывает срочно возвращаться и грозит закрыть всех в коробке, затем уходит. Солдатики лезут на сцену, исполняют небольшой танец и разбегаются; занавес закрывается.</p>
+        <div class="scene-text">
+          <p>При приближении к сцене появляется <strong>Оле Лукойе</strong>, спрашивает, кто разрешил выскочить из сказки, призывает возвращаться и грозит закрыть всех в коробке, уходит. Солдатики лезут на сцену, небольшой танец, разбегаются; занавес закрывается.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 10.</span>
-          <span class="scene-title">Песня про солдат и смена декораций</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 10.</span>
+          <span class="scene-name">Песня про солдат</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
-          <p>Перед закрытым занавесом выходит <strong>сестра Татьяна Ершова</strong> и поёт песню про солдат. За экраном помощники уносят столик и прочее, приносят лампу и силуэты для теневого театра.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Бесшумная уборка столика и лишнего реквизита за занавесом; установка проекционной лампы и силуэтов солдатика и балерины.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Полная готовность к затемнению зала и сцены сразу после ухода с. Татьяны.</div>
+        <div class="scene-text">
+          <p>Перед закрытым занавесом выходит <strong>сестра Татьяна Ершова</strong>, поёт песню про солдат. За экраном помощники уносят столик и лишнее, приносят лампу и силуэты для теневого театра.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Бесшумная уборка столика за занавесом; установка лампы и силуэтов солдатика и балерины.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 11.</span>
-          <span class="scene-title">Теневой театр: дети одной оловянной ложки</span>
-          <span class="pill-tag pill-shadow">Теневой театр</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 11.</span>
+          <span class="scene-name">Теневой театр: дети одной оловянной ложки</span>
+          <span class="badge b-shadow">Теневой театр</span>
         </div>
-        <div class="scene-body">
-          <p>Сестра Татьяна уходит, а занавес превращается в теневой театр. На экране появляется силуэт одноногого солдатика. Выходит <strong>Баяночка</strong> и под красивую мелодию рассказывает о солдатиках из одной оловянной ложки и о том, что один появился без ноги. На экране перед силуэтом солдатика возникает силуэт прекрасной балерины, стоящей на одной ноге.</p>
-          <div class="speech-box">
-            <strong>Солдатик (вслух):</strong> Наверное, она такая же, как я!
-          </div>
-          <p>Силуэты исчезают; какое-то время ещё звучит музыка — за это время уносят лампу и силуэты.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Выключить общий свет зала и сцены; включить только теневую лампу за экраном.</div>
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Лирический фон под рассказ Баяночки + озвучка реплики солдатика.</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> На финальных тактах музыки оперативно убрать лампу и силуэты.</div>
+        <div class="scene-text">
+          <p>Сестра Татьяна уходит, занавес — экран теневого театра. Силуэт одноногого солдатика; выходит <strong>Баяночка</strong>, под красивую мелодию рассказывает о солдатиках из одной оловянной ложки и об одном без ноги. На экране перед силуэтом солдатика появляется силуэт балерины на одной ноге. Солдатик думает вслух: <em>«Наверное, она такая же, как я!»</em> Силуэты исчезают; пока звучит музыка, убирают лампу и силуэты.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Затемнение зала и сцены; работает только теневая лампа за экраном.</div>
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Лирическая мелодия под рассказ Баяночки + озвучка мысли солдатика.</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Убрать лампу и силуэты до завершения финальных тактов музыки.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 12.</span>
-          <span class="scene-title">Танец балерины</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 12.</span>
+          <span class="scene-name">Танец балерины</span>
         </div>
-        <div class="scene-body">
-          <p>Занавес открывается: слева стоит балерина <strong>Милена</strong>, справа ближе к сцене — солдатик <strong>Слава</strong>. Милена начинает свой танец.</p>
+        <div class="scene-text">
+          <p>Занавес открывается: слева балерина <strong>Милена</strong>, справа ближе к сцене солдатик <strong>Слава</strong>. Милена начинает танец.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 13.</span>
-          <span class="scene-title">Ария оловянного солдатика</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 13.</span>
+          <span class="scene-name">Ария оловянного солдатика</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
-          <p>Слава стоит неподвижно и с восторгом наблюдает, а по окончании танца поёт свою Арию оловянного солдатика.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Фонограмма «Ария оловянного солдатика» + вокальный микрофон Славы.</div>
+        <div class="scene-text">
+          <p>Слава неподвижно с восторгом наблюдает, после танца поёт Арию оловянного солдатика.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Фонограмма «Ария оловянного солдатика» + вокальный микрофон Славы.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 14.</span>
-          <span class="scene-title">Появление тролля до двенадцати</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 14.</span>
+          <span class="scene-name">Появление тролля</span>
         </div>
-        <div class="scene-body">
-          <p>К концу песни на сцену выскакивает <strong>тролль</strong>, за ним бежит <strong>Оле Лукойе</strong>, кричит, чтобы лез обратно в свой сундук. Тролль спрашивает, чего солдатик уставился на балерину, грозит ему, а Оле Лукойе догоняет тролля и говорит, что тот не имеет права появляться до 12, и тролль нехотя удаляется.</p>
+        <div class="scene-text">
+          <p>К концу песни выскакивает <strong>тролль</strong>, за ним бежит <strong>Оле Лукойе</strong>, велит лезть в сундук. Тролль спрашивает, чего солдатик уставился на балерину, грозит ему; Оле Лукойе напоминает, что троллю нельзя появляться до 12, тролль нехотя удаляется.</p>
         </div>
       </article>
     </section>
 
     <!-- АКТ III -->
-    <section id="act3" class="act-block">
-      <div class="act-top">
+    <section id="act3" class="act-section">
+      <div class="act-banner">
         <div>
-          <div class="act-eyebrow">Акт III • Сцены 15–23</div>
-          <h2 class="act-h2">Бой часов и ночной бал игрушек</h2>
+          <div class="act-kicker">Акт III • Сцены 15–23</div>
+          <h2 class="act-heading">Бой часов и ночной бал игрушек</h2>
+          <p class="act-caption">Точечный свет на часы, мандолина Ариши, песня неваляшек и пиратская «Бригантина»</p>
         </div>
-        <div class="act-art-pill">
-          <svg viewBox="0 0 64 64" width="52" height="52">
-            <circle cx="32" cy="32" r="29" fill="#132644" stroke="#f6dc9b" stroke-width="1.5"/>
-            <circle cx="32" cy="32" r="16" fill="#fdfaf3" stroke="#d4a348" stroke-width="2.2"/>
-            <line x1="32" y1="32" x2="32" y2="20" stroke="#182234" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="32" y1="32" x2="41" y2="35" stroke="#7e2d3b" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <div class="act-art-text">Точечный луч на часы, мандолина, неваляшки и пират</div>
-        </div>
+        <!-- Иллюстрация Акта III: Старинные часы и музыкальные ноты -->
+        <svg class="act-illustration" viewBox="0 0 150 88" aria-hidden="true">
+          <rect x="6" y="6" width="138" height="76" rx="14" fill="#101d34" stroke="#deb054" stroke-width="1.2"/>
+          <circle cx="54" cy="44" r="24" fill="#192947" stroke="#f7df9e" stroke-width="2"/>
+          <line x1="54" y1="44" x2="54" y2="27" stroke="#fae6ab" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="54" y1="44" x2="66" y2="50" stroke="#deb054" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="96" cy="54" r="5" fill="#f7df9e"/>
+          <path d="M 101 54 L 101 26 L 118 22 L 118 48" stroke="#f7df9e" stroke-width="2" fill="none"/>
+          <circle cx="113" cy="48" r="5" fill="#f7df9e"/>
+        </svg>
       </div>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 15.</span>
-          <span class="scene-title">Сумерки и бой часов</span>
-          <span class="pill-tag pill-stage">Свет и звук</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 15.</span>
+          <span class="scene-name">Сумерки и бой часов</span>
+          <span class="badge b-stage">Свет и звук</span>
         </div>
-        <div class="scene-body">
-          <p>На сцене постепенно уменьшается свет и совсем темнеет, только немного света падает в центр стены на часы, слышен бой часов. Балерина с солдатиком, пока темно, тихонько уходят со сцены — не вместе, в разные стороны.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Плавный диммер в темноту, оставить узкий луч на настенные часы по центру.</div>
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Эффект боя старинных часов.</div>
+        <div class="scene-text">
+          <p>Свет уменьшается до темноты, небольшой свет падает в центр стены на часы, слышен бой часов. В темноте балерина и солдатик тихо уходят в разные стороны.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Плавное уведение света в темноту; оставить узкий луч на часы в центре стены.</div>
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Бой старинных часов.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 16.</span>
-          <span class="scene-title">«Песня часов»</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 16.</span>
+          <span class="scene-name">«Песня часов»</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
-          <p>На сцене всё ещё темно, появляется в центре сцены <strong>Николай</strong> — источник света точечно направляется на него и часы, поёт «Песню часов».</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Точечный прожектор (пин-спот / пушка) на Николая и часы; края сцены остаются в темноте.</div>
+        <div class="scene-text">
+          <p>В темноте в центре сцены появляется <strong>Николай</strong>, точечный свет на него и на часы, поёт «Песню часов».</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Точечный луч (пушка/пин-спот) на Николая и часы; бока сцены в темноте.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 17.</span>
-          <span class="scene-title">Выход игрушек в темноте</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 17.</span>
+          <span class="scene-name">Выход игрушек</span>
         </div>
-        <div class="scene-body">
-          <p>Пользуясь тем, что справа и слева на сцене темно, пока Николай поёт, с боков тихо заходят артисты в костюмах разных игрушек.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Помощники контролируют бесшумный выход игрушек из левой и правой кулис в темноте.</div>
+        <div class="scene-text">
+          <p>Пока Николай поёт, справа и слева с боков в темноте тихо заходят артисты в костюмах разных игрушек.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Бесшумный выход игрушек с левого и правого краёв сцены в темноте.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 18.</span>
-          <span class="scene-title">Оживший бал и мандолина</span>
-          <span class="pill-tag pill-music">Инструментал и танец</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 18.</span>
+          <span class="scene-name">Оживший бал и мандолина</span>
+          <span class="badge b-music">Мандолина и танец</span>
         </div>
-        <div class="scene-body">
-          <p>После песни всё оживает, прибавляется свет. Возле сцены стульчик — на нём <strong>Ариша</strong> начинает играть мелодию на мандолине, а на сцене все танцевать, и Николай с ними.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Инструментальный микрофон на мандолину Ариши у стульчика возле сцены.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Полное праздничное освещение сцены и точки с Аришей.</div>
+        <div class="scene-text">
+          <p>После песни прибавляется свет, всё оживает. Возле сцены на стульчике <strong>Ариша</strong> играет на мандолине, на сцене танцуют игрушки и Николай.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Инструментальный микрофон у стульчика Ариши для мандолины.</div>
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Полный праздничный свет на сцену и Аришу.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 19.</span>
-          <span class="scene-title">Песня неваляшек</span>
-          <span class="pill-tag pill-music">Гармонь и вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 19.</span>
+          <span class="scene-name">Песня неваляшек</span>
+          <span class="badge b-music">Гармонь и вокал</span>
         </div>
-        <div class="scene-body">
-          <p>Когда заканчивается мелодия, все танцующие встают вдоль дальнего края сцены, а вперёд выходят <strong>Максим</strong> с гармонью и <strong>Марьяша</strong> и <strong>Арьяша Ершовы</strong>, поют песню неваляшек; остальные сзади поддерживают аплодисментами.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Подзвучка гармони Максима и 2 вокальных микрофона для Марьяши и Арьяши.</div>
+        <div class="scene-text">
+          <p>Танцующие встают вдоль дальнего края сцены; вперёд выходят <strong>Максим</strong> с гармонью и <strong>Марьяша</strong> и <strong>Арьяша Ершовы</strong>, поют песню неваляшек, остальные поддерживают сзади аплодисментами.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Подзвучка гармони Максима и 2 микрофона для Марьяши и Арьяши.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 20.</span>
-          <span class="scene-title">«Бригантина»</span>
-          <span class="pill-tag pill-music">Вокал и звук моря</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 20.</span>
+          <span class="scene-name">«Бригантина»</span>
+          <span class="badge b-music">Вокал и звук моря</span>
         </div>
-        <div class="scene-body">
-          <p>Арьяша с Марьяшей присоединяются к тем, кто стоит сзади, а от них отделяется <strong>Арсений</strong> в костюме пирата и выходит вперёд. Слышен звук моря и чаек. Стоящие сзади как бы пугаются и уходят со сцены, а пират поёт песню «Бригантина». Затем занавес закрывается.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Интершум прибоя и криков чаек перед фонограммой «Бригантины».</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Закрыть занавес после окончания песни.</div>
+        <div class="scene-text">
+          <p>Арьяша и Марьяша отходят назад; отделяется <strong>Арсений</strong> в костюме пирата, выходит вперёд. Звук моря и чаек; стоящие сзади «пугаются» и уходят, пират поёт «Бригантину». Занавес закрывается.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Шум прибоя и чаек перед фонограммой «Бригантины».</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Закрыть занавес по окончании песни.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 21.</span>
-          <span class="scene-title">Комментарий Баяночки о бале</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 21.</span>
+          <span class="scene-name">Комментарий Баяночки</span>
         </div>
-        <div class="scene-body">
-          <p>Выходит <strong>Баяночка</strong> и комментирует: вот такой чудесный бал происходил в нашей сказочной стране, пока дети спали.</p>
+        <div class="scene-text">
+          <p>Выходит <strong>Баяночка</strong> и рассказывает о чудесном бале в сказочной стране, пока дети спали.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 22.</span>
-          <span class="scene-title">«Деревянные лошадки»</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 22.</span>
+          <span class="scene-name">«Деревянные лошадки»</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
+        <div class="scene-text">
           <p><strong>Сестра Светлана</strong> поёт песню «Деревянные лошадки».</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 23.</span>
-          <span class="scene-title">Тишина перед полночью</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 23.</span>
+          <span class="scene-name">Тишина перед полночью</span>
         </div>
-        <div class="scene-body">
-          <p>Снова выходит <strong>Баяночка</strong> и рассказывает: все игрушки веселились и танцевали, и только солдатик с балериной по-прежнему стояли неподвижно, молча глядя друг на друга. Звучит мелодия из песни часов и бой часов.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Пока Баяночка на авансцене, расставить балерину слева и солдатика справа на сцене.</div>
+        <div class="scene-text">
+          <p>Снова <strong>Баяночка</strong>: все игрушки веселились и танцевали, только солдатик с балериной по-прежнему стояли неподвижно, молча глядя друг на друга. Мелодия из песни часов и бой часов.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> За закрытым занавесом расставить балерину слева и солдатика справа.</div>
           </div>
         </div>
       </article>
     </section>
 
     <!-- АКТ IV -->
-    <section id="act4" class="act-block">
-      <div class="act-top">
+    <section id="act4" class="act-section">
+      <div class="act-banner">
         <div>
-          <div class="act-eyebrow">Акт IV • Сцены 24–27</div>
-          <h2 class="act-h2">Полночь, спор тролля и песня о достоинстве</h2>
+          <div class="act-kicker">Акт IV • Сцены 24–27</div>
+          <h2 class="act-heading">Полночь, спор тролля и песня о достоинстве</h2>
+          <p class="act-caption">Двенадцать ударов часов, табакерка тролля и песня Булата Окуджавы</p>
         </div>
-        <div class="act-art-pill">
-          <svg viewBox="0 0 64 64" width="52" height="52">
-            <circle cx="32" cy="32" r="29" fill="#132644" stroke="#f6dc9b" stroke-width="1.5"/>
-            <polygon points="32,12 36,25 50,25 39,33 43,46 32,38 21,46 25,33 14,25 28,25" fill="#f9e4a6"/>
-          </svg>
-          <div class="act-art-text">Ровно 12 часов, спор Оле Лукойе с троллем и песня Окуджавы</div>
-        </div>
+        <!-- Иллюстрация Акта IV: Полночь, луна, звёзды и табакерка -->
+        <svg class="act-illustration" viewBox="0 0 150 88" aria-hidden="true">
+          <rect x="6" y="6" width="138" height="76" rx="14" fill="#101d34" stroke="#deb054" stroke-width="1.2"/>
+          <path d="M 48 22 A 20 20 0 1 0 64 56 A 15 15 0 1 1 48 22 Z" fill="#fae6ab"/>
+          <polygon points="98,24 101,32 109,35 101,38 98,46 95,38 87,35 95,32" fill="#f7df9e"/>
+          <circle cx="116" cy="54" r="2.5" fill="#fae6ab"/>
+          <circle cx="82" cy="58" r="2" fill="#fae6ab"/>
+        </svg>
       </div>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 24.</span>
-          <span class="scene-title">Взгляд друг на друга</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 24.</span>
+          <span class="scene-name">Взгляд друг на друга</span>
         </div>
-        <div class="scene-body">
-          <p>Открывается занавес: слева стоит балерина, справа солдатик, смотрят друг на друга…</p>
+        <div class="scene-text">
+          <p>Открывается занавес: слева балерина, справа солдатик смотрят друг на друга…</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 25.</span>
-          <span class="scene-title">Бой часов и Оле Лукойе</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 25.</span>
+          <span class="scene-name">Бой часов и Оле Лукойе</span>
         </div>
-        <div class="scene-body">
-          <p>Бой часов, сзади появляется <strong>Оле Лукойе</strong>.</p>
-          <div class="speech-box">
-            <strong>Оле Лукойе:</strong> Неужели уже 12? Хорошо хоть верные старинные часы следят за порядком!
+        <div class="scene-text">
+          <p>Бой часов, сзади появляется <strong>Оле Лукойе</strong>: <em>«Неужели уже 12? Хорошо хоть верные старинные часы следят за порядком!»</em></p>
+        </div>
+      </article>
+
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 26.</span>
+          <span class="scene-name">Тролль в полночь</span>
+        </div>
+        <div class="scene-text">
+          <p>Слышен странный голос и смех, выскакивает <strong>тролль</strong>. Диалог тролля и Оле Лукойе о том, что тролль выскочил ровно в 12, просит песенку, получает отказ и грозит утром; Оле Лукойе гонит его, тролль не хочет уходить, но уходит. Мелодия часов, занавес закрывается.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Смех тролля на появлении; мелодия часов на закрытие занавеса.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 26.</span>
-          <span class="scene-title">Тролль в полночь</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 27.</span>
+          <span class="scene-name">«Совесть, благородство и достоинство»</span>
+          <span class="badge b-music">Песня Б. Окуджавы</span>
         </div>
-        <div class="scene-body">
-          <p>Слышен странный голос и смех, выскакивает <strong>тролль</strong>.</p>
-          <div class="speech-box">
-            <strong>Тролль:</strong> Эй, оловянная голова, чего опять уставился на плясунью?! Она не про твою честь!<br>
-            <strong>Оле Лукойе:</strong> Что там такое, не стыдно тебе дразниться?<br>
-            <strong>Тролль:</strong> Хочу и буду, это тебя не касается. Что, не нравлюсь? А я по всем правилам выскочил, ровно в 12.<br>
-            <strong>Оле Лукойе:</strong> Что правда, то правда, ровно в 12.<br>
-            <strong>Тролль:</strong> Ну и вот, захочу плясать пойду, захочу песенку спою — если Вы её сочините.<br>
-            <strong>Оле Лукойе:</strong> Нет, нет, нет, не надейся, не будет тебе песенки.<br>
-            <strong>Тролль:</strong> Ах так, не будет? Ну так пеняйте на себя! Эй, солдат, придёт утро, увидишь…<br>
-            <strong>Оле Лукойе:</strong> Ну-ка, убирайся отсюда!<br>
-            <strong>Тролль:</strong> А я не желаю, это насилие!<br>
-            <strong>Оле Лукойе:</strong> Сейчас же на место!
-          </div>
-          <p>Оле Лукойе гонит тролля и уходят. Снова мелодия часов, занавес закрывается.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Смех тролля на выходе; мелодия часов на закрытие занавеса.</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 27.</span>
-          <span class="scene-title">«Совесть, благородство и достоинство»</span>
-          <span class="pill-tag pill-music">Песня Б. Окуджавы</span>
-        </div>
-        <div class="scene-body">
-          <p>Звучит песня Булата Окуджавы «Совесть, благородство и достоинство»; за это время за занавесом снова всё приносится для теневого театра.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> За занавесом подготовить лампу, силуэт окошка, силуэт солдатика, кораблика из газет, силуэт большой крысы и светящейся рыбы.</div>
+        <div class="scene-text">
+          <p>Песня Булата Окуджавы «Совесть, благородство и достоинство»; за занавесом снова приносят всё для теневого театра.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> За занавесом установить теневую лампу, окошко, солдатика, кораблик из газет, силуэт большой крысы и светящуюся рыбу.</div>
           </div>
         </div>
       </article>
     </section>
 
     <!-- АКТ V -->
-    <section id="act5" class="act-block">
-      <div class="act-top">
+    <section id="act5" class="act-section">
+      <div class="act-banner">
         <div>
-          <div class="act-eyebrow">Акт V • Сцены 28–38</div>
-          <h2 class="act-h2">Полёт из окна, бумажный кораблик и светящаяся рыба</h2>
+          <div class="act-kicker">Акт V • Сцены 28–38</div>
+          <h2 class="act-heading">Полёт из окна, бумажный кораблик и светящаяся рыба</h2>
+          <p class="act-caption">Флейта Тимофея, хор 60+, большая крыса под мостом и светящаяся рыба в зале</p>
         </div>
-        <div class="act-art-pill">
-          <svg viewBox="0 0 64 64" width="52" height="52">
-            <circle cx="32" cy="32" r="29" fill="#132644" stroke="#f6dc9b" stroke-width="1.5"/>
-            <polygon points="16,39 48,39 42,47 22,47" fill="#fdfaf3"/>
-            <polygon points="24,39 32,21 32,39" fill="#e5bc6a"/>
-            <path d="M10 52 Q21 47 32 52 T54 52" stroke="#9ec5eb" stroke-width="2.2" fill="none"/>
-          </svg>
-          <div class="act-art-text">Флейта Тимофея, хор 60+, крыса под мостом и светящаяся рыба</div>
-        </div>
+        <!-- Иллюстрация Акта V: Бумажный кораблик на волнах и светящаяся рыба -->
+        <svg class="act-illustration" viewBox="0 0 150 88" aria-hidden="true">
+          <rect x="6" y="6" width="138" height="76" rx="14" fill="#101d34" stroke="#deb054" stroke-width="1.2"/>
+          <polygon points="34,46 84,46 74,58 44,58" fill="#fdfaf3"/>
+          <polygon points="46,46 59,22 59,46" fill="#deb054"/>
+          <path d="M 18 65 Q 36 59 54 65 T 90 65 T 130 65" stroke="#7dd3fc" stroke-width="2" fill="none"/>
+          <ellipse cx="112" cy="40" rx="14" ry="8" fill="#fde68a" opacity="0.9"/>
+          <polygon points="124,40 134,33 134,47" fill="#fde68a" opacity="0.9"/>
+        </svg>
       </div>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 28.</span>
-          <span class="scene-title">Порыв ветра у окошка</span>
-          <span class="pill-tag pill-shadow">Теневой театр</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 28.</span>
+          <span class="scene-name">Порыв ветра у окошка</span>
+          <span class="badge b-shadow">Теневой театр</span>
         </div>
-        <div class="scene-body">
-          <p>На экране теневого театра окошко, и в нём виден силуэт солдатика; звук очень сильного ветра, и видно, как солдатик вылетает из окошка и летит вниз. Потом звук грома и сильного дождя. Сбоку перед сценой (справа) выходит <strong>Баяночка</strong> и комментирует: утром дети проснулись, увидели солдатика и переставили его на подоконник, но неожиданно окошко распахнулось, поднялся сильный ветер, и герой полетел вниз на мостовую…</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Резкий порыв ветра, раскат грома, шум ливня; микрофон Баяночки справа перед сценой.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Темно в зале и на сцене, работает теневая лампа + точечный свет на Баяночку справа.</div>
+        <div class="scene-text">
+          <p>На экране теневого театра окошко и силуэт солдатика, звук сильного ветра, солдатик вылетает из окошка и летит вниз. Звук грома и дождя. Справа перед сценой выходит <strong>Баяночка</strong>: утром дети переставили солдатика на подоконник, ветер распахнул окно, и герой полетел вниз на мостовую.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Порыв ветра, гром, ливень; микрофон Баяночки справа перед сценой.</div>
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Теневой режим на экране + мягкий точечный свет на Баяночку справа.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 29.</span>
-          <span class="scene-title">Кораблик из газет и флейта</span>
-          <span class="pill-tag pill-shadow">Теневой театр и флейта</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 29.</span>
+          <span class="scene-name">Кораблик из газет и флейта</span>
+          <span class="badge b-shadow">Теневой театр и флейта</span>
         </div>
-        <div class="scene-body">
-          <p>На теневом экране появляются дети (другие): «Смотри, солдатик! — Бедный, совсем один! А давай отправим его в плавание!» Сажают солдатика в кораблик из газет, и он плывёт. Звучит мелодия на флейте, играет <strong>Тимофей</strong>. (Продумать решение волн на экране.)</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Микрофон на флейту Тимофея + лёгкий плеск воды.</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Анимация волн на теневом экране (полупрозрачная голубая лента / трафарет волны).</div>
+        <div class="scene-text">
+          <p>На теневом экране другие дети: <em>«Смотри, солдатик! Бедный, совсем один! А давай отправим его в плавание!»</em> Сажают солдатика в кораблик из газет, он плывёт. Играет на флейте <strong>Тимофей</strong>; продумать волны на экране.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Подзвучка флейты Тимофея + лёгкий шум ручья.</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Волны на теневом экране (трафарет/голубая световая полоса).</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 30.</span>
-          <span class="scene-title">«Бумажный кораблик»</span>
-          <span class="pill-tag pill-music">Хор 60+</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 30.</span>
+          <span class="scene-name">«Бумажный кораблик»</span>
+          <span class="badge b-music">Коллектив 60+</span>
         </div>
-        <div class="scene-body">
-          <p>Выходят перед экраном <strong>60+</strong> с песней «Бумажный кораблик» в два ряда: один ряд — перед экраном, второй — ниже, перед сценой.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Мягкая подсветка двух рядов хора 60+ так, чтобы не засвечивать теневой экран.</div>
+        <div class="scene-text">
+          <p>Выходят перед экраном <strong>60+</strong> с песней «Бумажный кораблик» в два ряда: перед экраном и ниже перед сценой.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Подсветить два ряда участников 60+ без засветки теневого полотна.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 31.</span>
-          <span class="scene-title">Большая крыса под мостом</span>
-          <span class="pill-tag pill-shadow">Теневой театр</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 31.</span>
+          <span class="scene-name">Большая крыса</span>
+          <span class="badge b-shadow">Теневой театр</span>
         </div>
-        <div class="scene-body">
-          <p>60+ уходят; на экране справа за плывущим на кораблике солдатиком — силуэт большой крысы. Слова крысы: требует заплатить пошлину за пересечение её территории под мостом, но кораблик несёт течением дальше, крыса отстаёт.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Голосовая реплика крысы + усиление течения воды.</div>
+        <div class="scene-text">
+          <p>60+ уходят; на экране справа за корабликом силуэт большой крысы, требует пошлину под мостом, но течение несёт кораблик дальше, крыса отстаёт.</p>
+        </div>
+      </article>
+
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 32.</span>
+          <span class="scene-name">«С любимыми не расставайтесь»</span>
+          <span class="badge b-music">Дуэт за кадром</span>
+        </div>
+        <div class="scene-text">
+          <p>Солдатик плывёт дальше, мысли вслух о прекрасной танцовщице. Песня-стих Таривердиева «С любимыми не расставайтесь» исполняют <strong>Слава</strong> и <strong>Милена</strong> — слышны только голоса, на экране плывёт солдатик в кораблике.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Слава и Милена поют за кулисами в два микрофона; зритель видит только кораблик на экране.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 32.</span>
-          <span class="scene-title">«С любимыми не расставайтесь»</span>
-          <span class="pill-tag pill-music">Дуэт за кадром</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 33.</span>
+          <span class="scene-name">Водопад и светящаяся рыба</span>
+          <span class="badge b-stage">Спецэффект в зале</span>
         </div>
-        <div class="scene-body">
-          <p>Солдатик плывёт дальше, мысли вслух: «Ах, если бы со мной была та прекрасная танцовщица!» Звучит песня-стих Таривердиева «С любимыми не расставайтесь» в исполнении солдатика <strong>Славы</strong> и балерины <strong>Милены</strong> — слышны только голоса, а на экране плывёт солдатик в кораблике.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Слава и Милена поют за кулисами в два микрофона; на экране продолжается движение кораблика.</div>
+        <div class="scene-text">
+          <p>Усиливается шум воды и водопада, темнеет. В зале между столиками в темноте <strong>светящаяся рыба</strong> (несёт ребёнок на палочке) плывёт к сцене, заплывает за занавес и «проглатывает» солдатика (видно внутри). Мысли вслух о разлуке с возлюбленной; рыба на экране извивается, прибавляется свет, изображение исчезает.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Нарастающий шум водопада, всплеск при проглатывании, реплика солдатика.</div>
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Темнота в зале на проход светящейся рыбы между столиками, затем плавный вывод света.</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Свободный коридор между столиками кафе для ребёнка со светящейся рыбой на палочке.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 33.</span>
-          <span class="scene-title">Водопад и светящаяся рыба</span>
-          <span class="pill-tag pill-stage">Спецэффект в зале</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 34.</span>
+          <span class="scene-name">Радостные голоса за занавесом</span>
         </div>
-        <div class="scene-body">
-          <p>Усиливается шум воды, звук водопада, и становится темно. В зале между столиками в темноте появляется <strong>светящаяся рыба</strong> (несёт ребёнок на палочке) с соответствующими звуковыми эффектами, движется по направлению к сцене, заплывает за занавес и там «проглатывает» солдатика (видно, как он лежит в её животе).</p>
-          <p>Снова мысли вслух: «Ах, не видать мне больше моей возлюбленной!» Рыба на экране начинает извиваться из стороны в сторону, потом прибавляется свет, изображение на экране исчезает.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Шум водопада, всплеск воды при проглатывании, голос солдатика.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Полное затемнение на проход светящейся рыбы между столиками, затем плавный вывод света.</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Проконтролировать свободный проход ребёнка с рыбой на палочке между столиками кафе к сцене.</div>
-          </div>
+        <div class="scene-text">
+          <p>Голоса детей: <em>«Это же наш солдатик!!!»</em></p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 34.</span>
-          <span class="scene-title">Радостные голоса за занавесом</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 35.</span>
+          <span class="scene-name">Песня про солдатика</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
-          <p>За занавесом раздаются радостные голоса детей: «Это же наш солдатик!!!»</p>
-        </div>
-      </article>
-
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 35.</span>
-          <span class="scene-title">Песня про солдатика</span>
-          <span class="pill-tag pill-music">Вокал</span>
-        </div>
-        <div class="scene-body">
-          <p>Выходят перед сценой <strong>Татьяна Ершова</strong> с девочками, поют песню про солдатика.</p>
+        <div class="scene-text">
+          <p>Перед сценой <strong>Татьяна Ершова</strong> с девочками поют песню про солдатика.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 36.</span>
-          <span class="scene-title">Находка няни</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 36.</span>
+          <span class="scene-name">Находка няни</span>
         </div>
-        <div class="scene-body">
-          <p>Занавес открывается: там счастливые дети с солдатиком и няня с большой рыбой. Няня рассказывает, что нашла его в этой рыбе. Все уходят.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Бутафорская большая рыба в руках у няни (послушницы Иоанны).</div>
-          </div>
+        <div class="scene-text">
+          <p>Занавес открывается: счастливые дети с солдатиком и няня с большой рыбой; няня рассказывает, что нашла его в рыбе. Все уходят.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 37.</span>
-          <span class="scene-title">Встреча и радостный танец</span>
-          <span class="pill-tag pill-music">Танец</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 37.</span>
+          <span class="scene-name">Встреча и радостный танец</span>
+          <span class="badge b-music">Танец</span>
         </div>
-        <div class="scene-body">
-          <p>Выходит балерина, потом солдатик. Встреча солдатика и балерины: протягивают друг другу руки, она исполняет радостный танец.</p>
+        <div class="scene-text">
+          <p>Выходят балерина и солдатик, протягивают руки, балерина исполняет радостный танец.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 38.</span>
-          <span class="scene-title">«Здесь и сейчас»</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 38.</span>
+          <span class="scene-name">«Здесь и сейчас»</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
+        <div class="scene-text">
           <p>Уходят; на сцене <strong>Максим</strong> с песней «Здесь и сейчас».</p>
         </div>
       </article>
     </section>
 
     <!-- АКТ VI -->
-    <section id="act6" class="act-block">
-      <div class="act-top">
+    <section id="act6" class="act-section">
+      <div class="act-banner">
         <div>
-          <div class="act-eyebrow">Акт VI • Сцены 39–50</div>
-          <h2 class="act-h2">Старая книга, молитва, спасение Ангелом и финал</h2>
+          <div class="act-kicker">Акт VI • Сцены 39–50</div>
+          <h2 class="act-heading">Старая книга, молитва, спасение Ангелом и финал</h2>
+          <p class="act-caption">Оживший портрет, совет монастыря, крылья Ангела у камина и «Песня о счастье»</p>
         </div>
-        <div class="act-art-pill">
-          <svg viewBox="0 0 64 64" width="52" height="52">
-            <circle cx="32" cy="32" r="29" fill="#132644" stroke="#f6dc9b" stroke-width="1.5"/>
-            <path d="M14 31 Q23 18 32 29 Q41 18 50 31 Q40 37 32 32 Q24 37 14 31 Z" fill="#fdfaf3"/>
-            <circle cx="32" cy="44" r="4.5" fill="#f9e4a6"/>
-          </svg>
-          <div class="act-art-text">Оживший портрет, совет монастыря, Ангел и «Песня о счастье»</div>
-        </div>
+        <!-- Иллюстрация Акта VI: Старая книга сказок и светящийся Ангел -->
+        <svg class="act-illustration" viewBox="0 0 150 88" aria-hidden="true">
+          <rect x="6" y="6" width="138" height="76" rx="14" fill="#101d34" stroke="#deb054" stroke-width="1.2"/>
+          <path d="M 32 62 Q 52 54 75 62 Q 98 54 118 62 L 118 42 Q 98 34 75 42 Q 52 34 32 42 Z" fill="#fdfaf3" stroke="#deb054" stroke-width="1.4"/>
+          <line x1="75" y1="42" x2="75" y2="62" stroke="#b98229" stroke-width="1.4"/>
+          <path d="M 56 26 Q 66 15 75 24 Q 84 15 94 26 Q 84 30 75 26 Q 66 30 56 26 Z" fill="#fae6ab"/>
+          <circle cx="75" cy="18" r="3.5" fill="#fae6ab"/>
+        </svg>
       </div>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 39.</span>
-          <span class="scene-title">Старая книга Яши и Ани</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 39.</span>
+          <span class="scene-name">Старая книга Яши и Ани</span>
         </div>
-        <div class="scene-body">
-          <p>Уходит Максим, на сцену заходят <strong>Яша</strong> и <strong>Аня</strong>. Яша радостно говорит о чудесном возвращении солдатика, а Аня стоит грустная, на лице отчаяние, с большой книгой.</p>
-          <div class="speech-box">
-            <strong>Аня:</strong> Ты знаешь, я не хотела тебя расстраивать, но всё же должна сказать. Вчера я нашла на нашей верхней полке очень старую книгу, стала её листать и обнаружила, что тут есть наша сказка про солдатика. Мне стало интересно, чем же закончится эта история, и, о ужас, оказывается, наш славный путешественник должен погибнуть…<br>
-            <strong>Яша:</strong> Неужели ничего нельзя сделать, чтобы этого не случилось?
-          </div>
-          <p>Дети рассуждают о жизни, о судьбе: можем ли мы как-то на неё влиять, или всё заранее известно и ничего уже не изменишь.</p>
+        <div class="scene-text">
+          <p>Максим уходит, заходят <strong>Яша</strong> и <strong>Аня</strong>. Яша радуется возвращению солдатика, Аня в отчаянии с большой старой книгой рассказывает, что нашла сказку и по ней солдатик должен погибнуть. Рассуждения детей о судьбе и о том, можно ли на неё влиять.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 40.</span>
-          <span class="scene-title">Песня Высоцкого о сказке</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 40.</span>
+          <span class="scene-name">Песня Высоцкого о сказке</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
-          <p><strong>Сестра Людмила Кравцова</strong> исполняет песню В. Высоцкого о сказке.</p>
-        </div>
-      </article>
-
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 41.</span>
-          <span class="scene-title">Разговор с Оле Лукойе и портрет Андерсена</span>
-        </div>
-        <div class="scene-body">
-          <p>Дети находят <strong>Оле Лукойе</strong>, спрашивают, может ли он помочь. Он говорит, что только рассказывает сказки, а пишут их сказочники, и им нужно обратиться к Андерсену. Во время разговора недалеко на сцене находится портрет Андерсена.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Рама с портретом Андерсена подготовлена для выхода лица инока Сергия.</div>
-          </div>
+        <div class="scene-text">
+          <p><strong>Сестра Людмила Кравцова</strong> поёт песню Высоцкого о сказке.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 42.</span>
-          <span class="scene-title">Оживший портрет и инок Сергий</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 41.</span>
+          <span class="scene-name">Оле Лукойе и портрет Андерсена</span>
         </div>
-        <div class="scene-body">
-          <p>Дети подходят к портрету, спрашивают; портрет неожиданно оживает — там лицо <strong>инока Сергия</strong>. Он говорит, что сказка уже давно написана, и теперь судьбу героев может изменить только решение совета монастыря.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Микрофон у инока Сергия за портретной рамой.</div>
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Акцентный луч на оживающий портрет в момент реплики.</div>
+        <div class="scene-text">
+          <p>Дети спрашивают <strong>Оле Лукойе</strong> о помощи; он говорит, что сказки пишут сказочники, нужно обратиться к Андерсену (рядом на сцене портрет Андерсена).</p>
+        </div>
+      </article>
+
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 42.</span>
+          <span class="scene-name">Оживший портрет и инок Сергий</span>
+        </div>
+        <div class="scene-text">
+          <p>Дети подходят к портрету; он оживает с лицом <strong>инока Сергия</strong> — сказка написана давно, судьбу героев может изменить только решение совета монастыря.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Микрофон у инока Сергия за рамой портрета.</div>
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Акцентный луч на оживающий портрет.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 43.</span>
-          <span class="scene-title">Путь к совету</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 43.</span>
+          <span class="scene-name">Путь к совету</span>
         </div>
-        <div class="scene-body">
-          <p>Занавес; перед ним дети идут вдоль сцены, по пути рассуждают и уходят за сцену.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> За закрытым занавесом быстро поставить столик и стулья для совета монастыря.</div>
+        <div class="scene-text">
+          <p>Занавес; перед ним дети идут вдоль сцены, рассуждают и уходят за сцену.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> За занавесом выставить столик и стулья для совета монастыря.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 44.</span>
-          <span class="scene-title">Совет монастыря и слово батюшки</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 44.</span>
+          <span class="scene-name">Совет монастыря</span>
         </div>
-        <div class="scene-body">
-          <p>Занавес открывается: там за столиком сидит батюшка и кто-то из старших сестёр. Заходят дети, происходит разговор, они задают вопрос, сёстры говорят своё мнение, потом слово батюшки, что помочь может только их любовь и молитва. Занавес закрывается.</p>
+        <div class="scene-text">
+          <p>Занавес открывается: за столиком батюшка и кто-то из старших сестёр. Разговор с детьми, мнения сестёр, слово батюшки о том, что помочь могут любовь и молитва. Занавес закрывается.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 45.</span>
-          <span class="scene-title">«Песенка о любви» и молитва</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 45.</span>
+          <span class="scene-name">«Песенка о любви» и молитва</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
-          <p>Выходит <strong>Аня</strong>, поёт перед экраном «Песенку о любви», потом просит всех помолиться.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> За занавесом убрать столик совета и включить теневой театр (камин в левом углу, солдатик и балерина).</div>
+        <div class="scene-text">
+          <p>Выходит <strong>Аня</strong>, поёт перед экраном «Песенку о любви» и просит всех помолиться.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> За занавесом убрать столик совета, включить теневой экран (солдатик, балерина, горящий камин в левом уголке).</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 46.</span>
-          <span class="scene-title">Явление Ангела и испытание у камина</span>
-          <span class="pill-tag pill-shadow">Теневой театр</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 46.</span>
+          <span class="scene-name">Явление Ангела и камин</span>
+          <span class="badge b-shadow">Теневой театр</span>
         </div>
-        <div class="scene-body">
-          <p>Выходит <strong>Яша</strong>, потом появляется <strong>Ангел — Лера</strong>, говорит, что послан по их молитвам, чтобы помочь. В это время экран снова превращается в теневой театр: на нём солдатик, балерина и в левом уголке горящий камин.</p>
-          <p>Появляется тролль, смеётся, говорит что-то обидное; Ангел убегает за сцену, а дети остаются перед экраном, переживают и молятся. Троллю удаётся столкнуть солдатика в камин, но сверху прилетает фигура Ангела, машет крыльями и гасит огонь. Ветром балерину тоже сдувает в камин, и они стоят там вдвоём с солдатиком, держатся за руки.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Теневой режим: подсветка горящего камина в левом углу, гашение огня при взмахе крыльев Ангела.</div>
-            <div class="cue-line"><span class="cue-badge cue-sound">Звук</span> Смех тролля, треск огня, порыв ветра, светлый музыкальный аккорд спасения.</div>
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Силуэт Ангела сверху на трости/подвесе за экраном.</div>
+        <div class="scene-text">
+          <p>Выходит <strong>Яша</strong>, появляется <strong>Ангел — Лера</strong>, посланный по молитвам помочь. Экран — теневой театр: солдатик, балерина и в левом уголке горящий камин. Тролль смеётся и говорит обидное; Ангел убегает за сцену, дети перед экраном молятся. Тролль сталкивает солдатика в камин, сверху прилетает фигура Ангела, машет крыльями и гасит огонь. Ветром сдувает в камин балерину, они стоят вдвоём, держась за руки.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Теневой режим; подсветка огня в левом углу камина и его гашение при взмахе крыльев Ангела.</div>
+            <div class="t-row"><span class="t-tag t-sound">Звук</span> Смех тролля, треск огня, порыв ветра, светлый финал спасения.</div>
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Силуэт Ангела сверху за экраном.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 47.</span>
-          <span class="scene-title">Песня Серафима с сестричкой</span>
-          <span class="pill-tag pill-music">Вокал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 47.</span>
+          <span class="scene-name">Песня Серафима с сестричкой</span>
+          <span class="badge b-music">Вокал</span>
         </div>
-        <div class="scene-body">
-          <p>Выходят <strong>Серафим</strong> с сестричкой перед экраном, поют песню. За это время за экраном всё уносят, занавес открывается, все выходят на финальную песню.</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-stage">Сцена</span> Убрать теневой реквизит за занавесом; выстроить всех участников на сцене к открытию занавеса.</div>
+        <div class="scene-text">
+          <p>Перед экраном <strong>Серафим</strong> с сестричкой поют песню; за экраном всё убирают, занавес открывается, все выходят на финальную песню.</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-stage">Сцена</span> Убрать теневой театр за занавесом; выстроить всех участников на финальную песню.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 48.</span>
-          <span class="scene-title">«Песня о счастье» (финальная)</span>
-          <span class="pill-tag pill-music">Финал</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 48.</span>
+          <span class="scene-name">«Песня о счастье»</span>
+          <span class="badge b-music">Финал</span>
         </div>
-        <div class="scene-body">
-          <p>Исполняется финальная «Песня о счастье» (известна в исполнении Людмилы Сенчиной).</p>
-          <div class="tech-cue-box">
-            <div class="cue-line"><span class="cue-badge cue-light">Свет</span> Максимально тёплый, торжественный финальный свет на всю сцену и зал.</div>
+        <div class="scene-text">
+          <p>Финальная песня (известна в исполнении Людмилы Сенчиной).</p>
+          <div class="tech-notes">
+            <div class="t-row"><span class="t-tag t-light">Свет</span> Торжественный тёплый финальный свет на сцену и зал.</div>
           </div>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 49.</span>
-          <span class="scene-title">Слово батюшке</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 49.</span>
+          <span class="scene-name">Слово батюшки</span>
         </div>
-        <div class="scene-body">
-          <p>Заключительное слово батюшки участникам и гостям вечера.</p>
+        <div class="scene-text">
+          <p>Заключительное слово батюшки.</p>
         </div>
       </article>
 
-      <article class="scene-item">
-        <div class="scene-header">
-          <span class="scene-idx">Сцена 50.</span>
-          <span class="scene-title">Прощальные мелодии</span>
-          <span class="pill-tag pill-music">Музыка</span>
+      <article class="scene-card">
+        <div class="scene-top">
+          <span class="scene-num">Сцена 50.</span>
+          <span class="scene-name">Прощальные мелодии</span>
+          <span class="badge b-music">Музыка</span>
         </div>
-        <div class="scene-body">
-          <p>Звучат красивые мелодии, пока все расходятся.</p>
+        <div class="scene-text">
+          <p>Красивые мелодии, пока все расходятся.</p>
         </div>
       </article>
     </section>
 
     <!-- ПОДВАЛ: КОПИРАЙТ ОСТАВЛЕН ТОЛЬКО НА WEB-СТРАНИЦЕ -->
-    <footer class="site-footer">
-      <div class="footer-meta">КЦ «Ковчег» • Голубой огонек на 1 января 2027 • версия 05.12.2026 время 06:18</div>
+    <footer class="footer-box">
+      <div class="footer-ver">КЦ «Ковчег» • Голубой огонек на 1 января 2027 • версия 05.12.2026 время 06:18</div>
       <div class="footer-copy">© 2026 Константин Леонидович Карманов. Все права защищены.</div>
     </footer>
   </main>
 
-  <!-- Модальное окно для сохранения Рабочего списка номеров в PDF -->
-  <div class="modal-overlay" id="workListModal" role="dialog" aria-modal="true" aria-labelledby="workListModalTitle">
-    <div class="modal-card">
-      <div class="modal-bar">
-        <div>
-          <strong id="workListModalTitle">Рабочий список номеров и сцен (PDF / Печать)</strong><br>
-          <small>Колонтитул: версия 05.12.2026 время 06:18 (без копирайта)</small>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="m-btn m-btn-print" onclick="window.print()">Сохранить PDF / Печать</button>
-          <button type="button" class="m-btn m-btn-close" onclick="closeWorkListPdfModal()">Закрыть</button>
-        </div>
-      </div>
-      <div class="list-preview-area" id="workListPreviewBox"></div>
-    </div>
-  </div>
-
   <script>
     // =========================================================================
-    // ЕДИНАЯ КОНФИГУРАЦИЯ ФАЙЛОВ ДЛЯ GITHUB PAGES
-    // При обновлении версии просто замените имена файлов здесь и положите их рядом с index.html
+    // КОНФИГУРАЦИЯ ФАЙЛОВ В РЕПОЗИТОРИИ GITHUB (РЯДОМ С index.html)
+    // При обновлении версии меняем только имена файлов в этом объекте
     // =========================================================================
     const CONFIG = {
-      versionLabel: "версия 05.12.2026 время 06:18",
       files: {
         docx: "scenarij_kovcheg_05-12-2026_06-18.docx",
         pdf: "scenarij_kovcheg_05-12-2026_06-18.pdf",
-        workListTxt: "rabochij_spisok_nomerov_05-12-2026_06-18.txt"
+        workListTxt: "rabochij_spisok_nomerov_05-12-2026_06-18.txt",
+        workListPdf: "rabochij_spisok_nomerov_05-12-2026_06-18.pdf"
       }
     };
 
     document.addEventListener("DOMContentLoaded", () => {
-      const docxEl = document.getElementById("linkDocx");
-      const pdfEl = document.getElementById("linkPdf");
-      if (docxEl) docxEl.setAttribute("href", CONFIG.files.docx);
-      if (pdfEl) pdfEl.setAttribute("href", CONFIG.files.pdf);
+      document.getElementById("dlDocx").setAttribute("href", CONFIG.files.docx);
+      document.getElementById("dlPdf").setAttribute("href", CONFIG.files.pdf);
+      document.getElementById("dlListTxt").setAttribute("href", CONFIG.files.workListTxt);
+      document.getElementById("dlListPdf").setAttribute("href", CONFIG.files.workListPdf);
 
-      const snow = document.getElementById("snowCanvas");
-      if (snow) {
-        for (let i = 0; i < 22; i++) {
-          const el = document.createElement("div");
-          el.className = "flake";
-          el.textContent = i % 3 === 0 ? "✦" : "❄";
-          el.style.left = (Math.random() * 100) + "%";
-          el.style.fontSize = (10 + Math.random() * 9) + "px";
-          const dur = 12 + Math.random() * 12;
-          el.style.animationDuration = dur + "s";
-          el.style.animationDelay = (-Math.random() * dur) + "s";
-          snow.appendChild(el);
-        }
+      const snow = document.getElementById("snowLayer");
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement("div");
+        dot.className = "snow-dot";
+        dot.textContent = i % 3 === 0 ? "✦" : "❄";
+        dot.style.left = (Math.random() * 100) + "%";
+        dot.style.fontSize = (9 + Math.random() * 8) + "px";
+        const dur = 13 + Math.random() * 12;
+        dot.style.animationDuration = dur + "s";
+        dot.style.animationDelay = (-Math.random() * dur) + "s";
+        snow.appendChild(dot);
       }
     });
 
-    function toggleTechCues(isVisible) {
-      const label = document.getElementById("techSwitchText");
-      if (isVisible) {
-        document.body.classList.remove("hide-tech");
-        if (label) label.textContent = "Включено";
+    function toggleTechNotes() {
+      const isHidden = document.body.classList.toggle("tech-hidden");
+      const btn = document.getElementById("techToggleBtn");
+      const label = document.getElementById("techBtnLabel");
+      if (isHidden) {
+        btn.classList.remove("active-tech");
+        label.textContent = "Тех. пометки: ВЫКЛ";
       } else {
-        document.body.classList.add("hide-tech");
-        if (label) label.textContent = "Скрыто";
+        btn.classList.add("active-tech");
+        label.textContent = "Тех. пометки: ВКЛ";
       }
-    }
-
-    // Рабочий список номеров и сцен (БЕЗ копирайта в конце)
-    const WORK_LIST_LINES = [
-      "РАБОЧИЙ СПИСОК НОМЕРОВ И СЦЕН",
-      "Свято-Елисаветинский монастырь • КЦ «Ковчег» • Кафе в Ковчеге • 1 января 2027",
-      "Режиссёр: матушка Марфа | " + CONFIG.versionLabel,
-      "",
-      "Занавес закрыт!",
-      "Сцена 1. Запись мелодий для настроения",
-      "Сцена 2. Слово батюшки",
-      "Занавес открываем",
-      "Сцена 3. «Песня о сказке» (Никитины) — Милена и Максим, танец — коллектив Ирины Берко",
-      "Сцена 4. Оле Лукойе и Баяночка (с. Людмила) — ворчание, поиск зонтика, песня про Оле Лукойе, диалог про страну сказок",
-      "Сцена 5. «Сказки гуляют по свету» (В. Толкунова) — «Весёлые ребята» (после номера занавес закрывается)",
-      "Сцена 6. Выход Баяночки — прибытие в страну сказок, зал как участники",
-      "Занавес открываем (ёлка, столик с игрушками, бумажная балерина у дворца на картоне, камин со светодиодами)",
-      "Сцена 7. Мизансцена с подарком — Яша, Аня и няня (п. Иоанна), коробка с солдатиками",
-      "Сцена 8. Марш солдатиков — дети-солдатики (театр с. Лилии) идут со стороны дверей, поют и танцуют",
-      "Сцена 9. Выход Оле Лукойе — окрик про возвращение в сказку и коробку; танец солдатиков на сцене, разбегаются (занавес закрывается)",
-      "Сцена 10. Песня про солдат — с. Татьяна Ершова перед закрытым занавесом (за экраном готовят теневой театр)",
-      "Сцена 11. Теневой театр — силуэт одноногого солдатика, рассказ Баяночки под музыку, силуэт балерины на одной ноге, реплика солдатика (на музыке убирают лампу и силуэты)",
-      "Занавес открываем (слева балерина Милена, справа у сцены солдатик Слава)",
-      "Сцена 12. Танец балерины — Милена",
-      "Сцена 13. Ария оловянного солдатика — Слава",
-      "Сцена 14. Выход тролля и Оле Лукойе — диалог про сундук и запрет появляться до 12, тролль нехотя уходит",
-      "Сцена 15. Сумерки и бой часов — свет гаснет, луч на часы, бой часов; балерина и солдатик расходятся в разные стороны",
-      "Сцена 16. «Песня часов» — Николай (точечный свет на него и часы)",
-      "Сцена 17. В темноте с боков выходят артисты в костюмах игрушек",
-      "Сцена 18. Оживление и танец игрушек — Ариша на мандолине у сцены, танцуют игрушки и Николай",
-      "Сцена 19. Песня неваляшек — Максим (гармонь), Марьяша и Арьяша Ершовы (остальные сзади аплодируют)",
-      "Сцена 20. «Бригантина» — Арсений (пират), шум моря и чаек (игрушки «пугаются» и уходят; занавес закрывается)",
-      "Сцена 21. Комментарий Баяночки о ночном бале, пока дети спали",
-      "Сцена 22. «Деревянные лошадки» — с. Светлана",
-      "Сцена 23. Баяночка о неподвижных солдатике и балерине; мелодия из песни часов и бой часов",
-      "Сцена 24. Занавес открывается — слева балерина, справа солдатик смотрят друг на друга",
-      "Сцена 25. Бой часов и Оле Лукойе («Неужели уже 12?...»)",
-      "Сцена 26. Тролль в полночь — диалог с Оле Лукойе, просьба песенки и отказ; мелодия часов, занавес закрывается",
-      "Сцена 27. «Совесть, благородство и достоинство» (Б. Окуджава) — за занавесом снова готовят теневой театр",
-      "Сцена 28. Теневой театр: окно, ветер, полёт солдатика, гром и дождь; Баяночка справа перед сценой",
-      "Сцена 29. Теневой театр: дети сажают солдатика в газетный кораблик; флейта — Тимофей (продумать волны на экране)",
-      "Сцена 30. «Бумажный кораблик» — 60+ перед экраном и ниже перед сценой в два ряда",
-      "Сцена 31. Теневой театр: большая крыса требует пошлину под мостом, но течение несёт кораблик дальше",
-      "Сцена 32. «С любимыми не расставайтесь» (М. Таривердиев) — Слава и Милена (только голоса, плывёт кораблик)",
-      "Сцена 33. Шум водопада, темнота, светящаяся рыба в зале плывёт за занавес и «проглатывает» солдатика; затем свет и исчезновение силуэта",
-      "Сцена 34. За занавесом радостные голоса детей: «Это же наш солдатик!!!»",
-      "Сцена 35. Песня про солдатика — Татьяна Ершова с девочками перед сценой",
-      "Сцена 36. Занавес открывается — счастливые дети с солдатиком и няня с большой рыбой; рассказ няни, все уходят",
-      "Сцена 37. Встреча солдатика и балерины, протягивают руки, радостный танец балерины",
-      "Сцена 38. «Здесь и сейчас» — Максим",
-      "Сцена 39. Яша и Аня со старой книгой — рассуждения о судьбе и возможности её изменить",
-      "Сцена 40. Песня Высоцкого о сказке — с. Людмила Кравцова",
-      "Сцена 41. Разговор с Оле Лукойе, указание на портрет Андерсена",
-      "Сцена 42. Оживший портрет (инок Сергий) — судьбу героев может изменить решение совета монастыря",
-      "Сцена 43. Занавес — дети идут вдоль сцены, рассуждают и уходят за сцену",
-      "Сцена 44. Занавес открывается — совет монастыря (батюшка и старшие сёстры), слово батюшки о любви и молитве; занавес закрывается",
-      "Сцена 45. «Песенка о любви» — Аня перед экраном, просьба помолиться",
-      "Сцена 46. Выходит Яша, Ангел — Лера; теневой театр (солдатик, балерина, горящий камин), тролль сталкивает солдатика, Ангел гасит огонь, балерину сдувает ветром к солдатику, держатся за руки",
-      "Сцена 47. Песня — Серафим с сестричкой перед экраном (за экраном убирают, занавес открывается, все выходят на финал)",
-      "Сцена 48. «Песня о счастье» (из репертуара Л. Сенчиной) — финальная",
-      "Сцена 49. Слово батюшки",
-      "Сцена 50. Красивые мелодии, пока все расходятся"
-    ].join("
-");
-
-    function downloadWorkListTxt() {
-      const blob = new Blob(["﻿", WORK_LIST_LINES], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = CONFIG.files.workListTxt;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function openWorkListPdfModal() {
-      const box = document.getElementById("workListPreviewBox");
-      if (box) box.textContent = WORK_LIST_LINES;
-      const modal = document.getElementById("workListModal");
-      if (modal) modal.classList.add("open");
-    }
-
-    function closeWorkListPdfModal() {
-      const modal = document.getElementById("workListModal");
-      if (modal) modal.classList.remove("open");
     }
   </script>
 </body>
