@@ -160,43 +160,65 @@
       box-shadow: 0 6px 20px rgba(222, 176, 84, 0.58);
     }
 
-    /* ПЕРВЫЙ ЭКРАН: КОМПАКТНАЯ ТЁПЛАЯ ШАПКА НА ОДИН ЭКРАН ПК */
+    /* ПЕРВЫЙ ЭКРАН: ВОЛШЕБНАЯ ШАПКА НА ВСЮ ВЫСОТУ ЭКРАНА */
     .hero-stage {
       position: relative;
       z-index: 2;
+      min-height: calc(100dvh - 54px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       background: radial-gradient(ellipse at 50% 48%, #24385e 0%, #192947 58%, #132038 100%);
-      padding: 26px 20px 30px;
+      padding: 20px 16px 18px;
       border-bottom: 1px solid rgba(247, 223, 158, 0.18);
       text-align: center;
     }
 
     .hero-inner {
-      max-width: 960px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 980px;
+      margin: auto;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    /* Компактная пилюля монастыря, как на скриншоте первой версии */
+    /* Аккуратный центрированный бейдж строго по ширине текста */
     .monastery-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      align-self: center;
+      width: fit-content;
+      max-width: 100%;
       gap: 8px;
       padding: 5px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(247, 223, 158, 0.24);
-      color: rgba(253, 250, 243, 0.88);
-      font-size: 0.75rem;
+      background: linear-gradient(90deg, rgba(222, 176, 84, 0.08) 0%, rgba(255, 255, 255, 0.11) 50%, rgba(222, 176, 84, 0.08) 100%);
+      border: 1px solid rgba(247, 223, 158, 0.34);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 247, 214, 0.18);
+      color: #f7df9e;
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin: 0 auto 10px;
+    }
+
+    .monastery-pill::before,
+    .monastery-pill::after {
+      content: "✦";
+      color: #deb054;
+      font-size: 0.68rem;
+      opacity: 0.9;
     }
 
     .hero-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.35rem, 5vw, 3.85rem);
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
       font-weight: 700;
-      line-height: 1.04;
+      line-height: 1.02;
       margin: 0;
       color: #ffffff;
       text-shadow: 0 4px 22px rgba(0, 0, 0, 0.28);
@@ -207,34 +229,43 @@
       font-style: italic;
       color: var(--gold-main);
       font-weight: 600;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .hero-desc {
-      margin: 10px auto 6px;
-      font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+      margin: 6px auto 3px;
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
       color: rgba(253, 250, 243, 0.88);
       font-weight: 400;
     }
 
     .hero-subline {
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       color: var(--gold-bright);
       opacity: 0.92;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     /* Сцена с Оловянным солдатиком, Балериной, Зонтиком и Часами (17:00) */
     .hero-art-box {
-      max-width: 780px;
-      margin: 4px auto 0;
+      width: 100%;
+      max-width: 820px;
+      flex: 1 1 auto;
+      min-height: 180px;
+      max-height: 44dvh;
+      margin: 8px auto 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero-svg {
       width: 100%;
-      height: auto;
+      height: 100%;
+      max-height: 44dvh;
+      object-fit: contain;
       display: block;
-    }
+    }а
 
     @keyframes umbrellaSway {
       0%, 100% { transform: translateY(0px) rotate(-2deg); }
@@ -261,18 +292,26 @@
     .st-4 { transform-origin: 655px 62px; animation: starBlink 4.4s ease-in-out infinite 0.4s; }
     .b-grace { transform-origin: 426px 186px; animation: ballerinaGrace 4.8s ease-in-out infinite; }
 
-    /* БЫСТРАЯ НАВИГАЦИЯ ПО АКТАМ */
+    /* БЫСТРАЯ НАВИГАЦИЯ ПО АКТАМ — ВСЕ 6 АКТИВНЫХ ПЛАШЕК В ОДНУ СТРОКУ */
     .acts-ribbon {
-      max-width: 1020px;
-      margin: 18px auto 0;
-      padding: 0 16px;
+      width: 100%;
+      max-width: 1040px;
+      margin: 10px auto 0;
+      padding: 0 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
       position: relative;
       z-index: 3;
+      flex-shrink: 0;
+    }
+
+    .acts-ribbon::-webkit-scrollbar {
+      display: none;
     }
 
     .act-pill-link {
@@ -280,11 +319,139 @@
       color: var(--gold-bright);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(247, 223, 158, 0.25);
-      padding: 6px 14px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.2s ease;
+    }
+
+    /* МОДАЛЬНОЕ ОКНО РАБОЧЕГО СПИСКА НОМЕРОВ (TXT) */
+    .txt-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(7, 13, 26, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .txt-modal-backdrop.open {
+      display: flex;
+    }
+
+    .txt-modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      background: #fdfaf3;
+      color: var(--ink-dark);
+      border-radius: 22px;
+      border: 2px solid rgba(222, 176, 84, 0.65);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .txt-modal-head {
+      background: linear-gradient(135deg, #172744 0%, #223861 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(247, 223, 158, 0.28);
+    }
+
+    .txt-modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .txt-modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .txt-modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .txt-preview-area {
+      width: 100%;
+      min-height: 300px;
+      max-height: 50vh;
+      border-radius: 14px;
+      border: 1px solid rgba(25, 36, 56, 0.18);
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      padding: 12px 14px;
+      resize: vertical;
+    }
+
+    .txt-modal-actions {
+      padding: 12px 16px 16px;
+      background: #f6efe0;
+      border-top: 1px solid rgba(222, 176, 84, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-copy-btn {
+      flex: 1 1 200px;
+      background: linear-gradient(135deg, #205847 0%, #143b2f 100%);
+      color: #ffffff;
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-dl-link {
+      text-decoration: none;
+      background: linear-gradient(135deg, #f3c65f 0%, #d99b26 100%);
+      color: #162238;
+      border: 1px solid #ffe7a3;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .modal-status {
+      width: 100%;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #194d3c;
+      min-height: 1.1em;
     }
 
     .act-pill-link:hover {
@@ -644,7 +811,7 @@
   <!-- ПЕРВЫЙ ЭКРАН: КОМПАКТНАЯ ТЁПЛАЯ ШАПКА КАК В ПЕРВОЙ ВЕРСИИ -->
   <section class="hero-stage" id="top">
     <div class="hero-inner">
-      <div class="monastery-pill">СВЯТО-ЕЛИСАВЕТИНСКИЙ МОНАСТЫРЬ • КЦ «КОВЧЕГ»</div>
+      <div class="monastery-pill">Свято-Елисаветинский монастырь • КЦ «Ковчег»</div>
 
       <h1 class="hero-title">
         «Голубой огонёк
@@ -737,14 +904,14 @@
       </div>
     </div>
 
-    <!-- Навигация по актам -->
+   <!-- Навигация по актам -->
     <nav class="acts-ribbon" aria-label="Навигация по актам">
-      <a href="#act1" class="act-pill-link">Акт I • Путь в сказку</a>
-      <a href="#act2" class="act-pill-link">Акт II • Подарок и тени</a>
-      <a href="#act3" class="act-pill-link">Акт III • Ночной бал</a>
+      <a href="#act1" class="act-pill-link">Акт I • Сказка</a>
+      <a href="#act2" class="act-pill-link">Акт II • Подарок</a>
+      <a href="#act3" class="act-pill-link">Акт III • Бал</a>
       <a href="#act4" class="act-pill-link">Акт IV • Полночь</a>
-      <a href="#act5" class="act-pill-link">Акт V • Кораблик и рыба</a>
-      <a href="#act6" class="act-pill-link">Акт VI • Молитва и финал</a>
+      <a href="#act5" class="act-pill-link">Акт V • Кораблик</a>
+      <a href="#act6" class="act-pill-link">Акт VI • Финал</a>
     </nav>
   </section>
 
@@ -782,10 +949,10 @@
           <span class="file-btn-sub">Готовый PDF для печати • версия 05.12.2026 время 06:18</span>
         </a>
 
-        <a id="dlListTxt" href="rabochij_spisok_nomerov_05-12-2026_06-18.txt" download class="file-btn f-txt">
+        <button type="button" id="dlListTxt" onclick="openTxtModal()" class="file-btn f-txt" style="border:none; text-align:left; cursor:pointer; font-family:'Inter',sans-serif;">
           <span class="file-btn-top">📋 Рабочий список номеров (TXT)</span>
-          <span class="file-btn-sub">Для отправки в Telegram • версия 05.12.2026 время 06:18</span>
-        </a>
+          <span class="file-btn-sub">Открыть и скопировать в Telegram • версия 05.12.2026 время 06:18</span>
+        </button>
 
         <a id="dlListPdf" href="rabochij_spisok_nomerov_05-12-2026_06-18.pdf" download class="file-btn f-lpdf">
           <span class="file-btn-top">🖨️ Рабочий список номеров (PDF)</span>
@@ -1588,8 +1755,11 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("dlDocx").setAttribute("href", CONFIG.files.docx);
       document.getElementById("dlPdf").setAttribute("href", CONFIG.files.pdf);
-      document.getElementById("dlListTxt").setAttribute("href", CONFIG.files.workListTxt);
       document.getElementById("dlListPdf").setAttribute("href", CONFIG.files.workListPdf);
+      const modalDl = document.getElementById("modalTxtDownload");
+      if (modalDl) modalDl.setAttribute("href", CONFIG.files.workListTxt);
+      const area = document.getElementById("txtModalTextarea");
+      if (area) area.value = WORK_LIST_TEXT;
 
       const snow = document.getElementById("snowLayer");
       for (let i = 0; i < 20; i++) {
@@ -1618,5 +1788,139 @@
       }
     }
   </script>
+
+  <!-- Модальное окно быстрого просмотра и копирования рабочего списка номеров -->
+  <div id="txtModalBackdrop" class="txt-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="txtModalTitle" onclick="handleBackdropClick(event)">
+    <div class="txt-modal-card">
+      <div class="txt-modal-head">
+        <h3 id="txtModalTitle" class="txt-modal-title">Рабочий список номеров и сцен</h3>
+        <button type="button" class="txt-modal-close" aria-label="Закрыть окно" onclick="closeTxtModal()">✕</button>
+      </div>
+      <div class="txt-modal-body">
+        <textarea id="txtModalTextarea" class="txt-preview-area" readonly></textarea>
+      </div>
+      <div class="txt-modal-actions">
+        <button type="button" id="copyTxtBtn" class="modal-copy-btn" onclick="copyWorkListText()">
+          📋 Скопировать весь текст
+        </button>
+        <a id="modalTxtDownload" href="rabochij_spisok_nomerov_05-12-2026_06-18.txt" download class="modal-dl-link">
+          ⬇ Скачать .TXT
+        </a>
+        <div id="txtModalStatus" class="modal-status">Нажмите «Скопировать весь текст» и вставьте сообщение в Telegram.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORK_LIST_TEXT = `РАБОЧИЙ СПИСОК НОМЕРОВ И СЦЕН
+Свято-Елисаветинский монастырь • КЦ «Ковчег» • Кафе в Ковчеге • 1 января 2027
+Режиссёр: матушка Марфа | версия 05.12.2026 время 06:18
+
+Занавес закрыт!
+Сцена 1. Запись мелодий для настроения
+Сцена 2. Слово батюшки
+Занавес открываем
+Сцена 3. «Песня о сказке» (Никитины) — Милена и Максим, танец — коллектив Ирины Берко
+Сцена 4. Оле Лукойе и Баяночка (с. Людмила) — ворчание, поиск зонтика, песня про Оле Лукойе, диалог про страну сказок
+Сцена 5. «Сказки гуляют по свету» (В. Толкунова) — «Весёлые ребята» (после номера занавес закрывается)
+Сцена 6. Выход Баяночки — прибытие в страну сказок, зал как участники
+Занавес открываем (ёлка, столик с игрушками, бумажная балерина у дворца на картоне, камин со светодиодами)
+Сцена 7. Мизансцена с подарком — Яша, Аня и няня (п. Иоанна), коробка с солдатиками
+Сцена 8. Марш солдатиков — дети-солдатики (театр с. Лилии) идут со стороны дверей, поют и танцуют
+Сцена 9. Выход Оле Лукойе — окрик про возвращение в сказку и коробку; танец солдатиков на сцене, разбегаются (занавес закрывается)
+Сцена 10. Песня про солдат — с. Татьяна Ершова перед закрытым занавесом (за экраном готовят теневой театр)
+Сцена 11. Теневой театр — силуэт одноногого солдатика, рассказ Баяночки под музыку, силуэт балерины на одной ноге, реплика солдатика (на музыке убирают лампу и силуэты)
+Занавес открываем (слева балерина Милена, справа у сцены солдатик Слава)
+Сцена 12. Танец балерины — Милена
+Сцена 13. Ария оловянного солдатика — Слава
+Сцена 14. Выход тролля и Оле Лукойе — диалог про сундук и запрет появляться до 12, тролль нехотя уходит
+Сцена 15. Сумерки и бой часов — свет гаснет, луч на часы, бой часов; балерина и солдатик расходятся в разные стороны
+Сцена 16. «Песня часов» — Николай (точечный свет на него и часы)
+Сцена 17. В темноте с боков выходят артисты в костюмах игрушек
+Сцена 18. Оживление и танец игрушек — Ариша на мандолине у сцены, танцуют игрушки и Николай
+Сцена 19. Песня неваляшек — Максим (гармонь), Марьяша и Арьяша Ершовы (остальные сзади аплодируют)
+Сцена 20. «Бригантина» — Арсений (пират), шум моря и чаек (игрушки «пугаются» и уходят; занавес закрывается)
+Сцена 21. Комментарий Баяночки о ночном бале, пока дети спали
+Сцена 22. «Деревянные лошадки» — с. Светлана
+Сцена 23. Баяночка о неподвижных солдатике и балерине; мелодия из песни часов и бой часов
+Сцена 24. Занавес открывается — слева балерина, справа солдатик смотрят друг на друга
+Сцена 25. Бой часов и Оле Лукойе («Неужели уже 12?...»)
+Сцена 26. Тролль в полночь — диалог с Оле Лукойе, просьба песенки и отказ; мелодия часов, занавес закрывается
+Сцена 27. «Совесть, благородство и достоинство» (Б. Окуджава) — за занавесом снова готовят теневой театр
+Сцена 28. Теневой театр: окно, ветер, полёт солдатика, гром и дождь; Баяночка справа перед сценой
+Сцена 29. Теневой театр: дети сажают солдатика в газетный кораблик; флейта — Тимофей (продумать волны на экране)
+Сцена 30. «Бумажный кораблик» — 60+ перед экраном и ниже перед сценой в два ряда
+Сцена 31. Теневой театр: большая крыса требует пошлину под мостом, но течение несёт кораблик дальше
+Сцена 32. «С любимыми не расставайтесь» (М. Таривердиев) — Слава и Милена (только голоса, плывёт кораблик)
+Сцена 33. Шум водопада, темнота, светящаяся рыба в зале плывёт за занавес и «проглатывает» солдатика; затем свет и исчезновение силуэта
+Сцена 34. За занавесом радостные голоса детей: «Это же наш солдатик!!!»
+Сцена 35. Песня про солдатика — Татьяна Ершова с девочками перед сценой
+Сцена 36. Занавес открывается — счастливые дети с солдатиком и няня с большой рыбой; рассказ няни, все уходят
+Сцена 37. Встреча солдатика и балерины, протягивают руки, радостный танец балерины
+Сцена 38. «Здесь и сейчас» — Максим
+Сцена 39. Яша и Аня со старой книгой — рассуждения о судьбе и возможности её изменить
+Сцена 40. Песня Высоцкого о сказке — с. Людмила Кравцова
+Сцена 41. Разговор с Оле Лукойе, указание на портрет Андерсена
+Сцена 42. Оживший портрет (инок Сергий) — судьбу героев может изменить решение совета монастыря
+Сцена 43. Занавес — дети идут вдоль сцены, рассуждают и уходят за сцену
+Сцена 44. Занавес открывается — совет монастыря (батюшка и старшие сёстры), слово батюшки о любви и молитве; занавес закрывается
+Сцена 45. «Песенка о любви» — Аня перед экраном, просьба помолиться
+Сцена 46. Выходит Яша, Ангел — Лера; теневой театр (солдатик, балерина, горящий камин), тролль сталкивает солдатика, Ангел гасит огонь, балерину сдувает ветром к солдатику, держатся за руки
+Сцена 47. Песня — Серафим с сестричкой перед экраном (за экраном убирают, занавес открывается, все выходят на финал)
+Сцена 48. «Песня о счастье» (из репертуара Л. Сенчиной) — финальная
+Сцена 49. Слово батюшки
+Сцена 50. Красивые мелодии, пока все расходятся`;
+
+    function openTxtModal() {
+      const backdrop = document.getElementById("txtModalBackdrop");
+      const area = document.getElementById("txtModalTextarea");
+      if (area) area.value = WORK_LIST_TEXT;
+      if (backdrop) {
+        backdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      const status = document.getElementById("txtModalStatus");
+      if (status) status.textContent = "Нажмите «Скопировать весь текст» и вставьте сообщение в Telegram.";
+    }
+
+    function closeTxtModal() {
+      const backdrop = document.getElementById("txtModalBackdrop");
+      if (backdrop) {
+        backdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target && event.target.id === "txtModalBackdrop") {
+        closeTxtModal();
+      }
+    }
+
+    async function copyWorkListText() {
+      const status = document.getElementById("txtModalStatus");
+      const area = document.getElementById("txtModalTextarea");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(WORK_LIST_TEXT);
+        } else if (area) {
+          area.select();
+          document.execCommand("copy");
+        }
+        if (status) status.textContent = "✓ Текст скопирован! Можно вставлять в Telegram.";
+      } catch (e) {
+        if (area) {
+          area.focus();
+          area.select();
+        }
+        if (status) status.textContent = "Выделите текст и нажмите «Копировать» в меню смартфона.";
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeTxtModal();
+    });
+  </script>
 </body>
+```[cite: 10, 15]
 </html>
