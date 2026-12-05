@@ -292,26 +292,20 @@
     .st-4 { transform-origin: 655px 62px; animation: starBlink 4.4s ease-in-out infinite 0.4s; }
     .b-grace { transform-origin: 426px 186px; animation: ballerinaGrace 4.8s ease-in-out infinite; }
 
-    /* БЫСТРАЯ НАВИГАЦИЯ ПО АКТАМ — ВСЕ 6 АКТИВНЫХ ПЛАШЕК В ОДНУ СТРОКУ */
+    /* БЫСТРАЯ НАВИГАЦИЯ ПО АКТАМ */
     .acts-ribbon {
       width: 100%;
       max-width: 1040px;
-      margin: 10px auto 0;
-      padding: 0 8px;
+      margin: 12px auto 0;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
       position: relative;
       z-index: 3;
       flex-shrink: 0;
-    }
-
-    .acts-ribbon::-webkit-scrollbar {
-      display: none;
     }
 
     .act-pill-link {
@@ -319,13 +313,96 @@
       color: var(--gold-bright);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(247, 223, 158, 0.25);
-      padding: 5px 11px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 500;
       white-space: nowrap;
       flex-shrink: 0;
       transition: all 0.2s ease;
+    }
+
+    /* МОБИЛЬНАЯ НАТИВНОСТЬ ДЛЯ СМАРТФОНА (ANDROID) */
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 8px 12px;
+      }
+
+      .topbar-inner {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+
+      .brand-link {
+        font-size: 0.88rem;
+        flex: 1 1 auto;
+      }
+
+      .topbar-actions {
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+
+      .top-btn {
+        padding: 6px 11px;
+        font-size: 0.78rem;
+        border-radius: 9px;
+        white-space: nowrap;
+      }
+
+      /* Переносим «Тех. пометки» мягкой отдельной строкой на всю ширину панели */
+      #techToggleBtn {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(247, 223, 158, 0.18);
+        color: rgba(253, 250, 243, 0.88);
+        font-weight: 500;
+      }
+
+      .btn-files-highlight {
+        order: 2;
+        padding: 6px 12px;
+      }
+
+      .hero-stage {
+        min-height: auto;
+        padding: 16px 12px 20px;
+      }
+
+      .hero-art-box {
+        max-height: 150px;
+        min-height: 130px;
+        margin: 8px auto 12px;
+      }
+
+      .hero-svg {
+        height: 150px;
+        max-height: 150px;
+      }
+
+      /* Вертикальный список плашек актов на смартфоне */
+      .acts-ribbon {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+        padding: 0 4px;
+        margin-top: 10px;
+      }
+
+      .act-pill-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 14px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(247, 223, 158, 0.28);
+      }
     }
 
     /* МОДАЛЬНОЕ ОКНО РАБОЧЕГО СПИСКА НОМЕРОВ (TXT) */
@@ -797,7 +874,7 @@
       <div class="topbar-actions">
         <button type="button" id="techToggleBtn" class="top-btn active-tech" onclick="toggleTechNotes()">
           <span>🎛️</span>
-          <span id="techBtnLabel">Тех. пометки: ВКЛ</span>
+          <span id="techBtnLabel" style="white-space: nowrap;">Тех. пометки: ВКЛ</span>
         </button>
 
         <a href="#files" class="top-btn btn-files-highlight">
@@ -1781,10 +1858,10 @@
       const label = document.getElementById("techBtnLabel");
       if (isHidden) {
         btn.classList.remove("active-tech");
-        label.textContent = "Тех. пометки: ВЫКЛ";
+        label.textContent = "Режим служб (Звук • Свет • Сцена): ВЫКЛ";
       } else {
         btn.classList.add("active-tech");
-        label.textContent = "Тех. пометки: ВКЛ";
+        label.textContent = "Режим служб (Звук • Свет • Сцена): ВКЛ";
       }
     }
   </script>
